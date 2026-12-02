@@ -177,6 +177,22 @@ section{ position:relative; }
 .hero .breadcrumb, .hero .breadcrumb a{ color:#C9D0D8; }
 
 /* strona główna: wyższy baner, lista atutów i ocena z Google */
+/* automatyka: baner TECH przyklejony do prawej krawędzi; lewa część banera ma kolor tła (#1A222B),
+   więc łączy się bez krawędzi. Pod tekstem lekkie przyciemnienie dla czytelności.
+   Węziej niż 1340 px termostat wchodziłby pod tekst, więc tam zostaje samo ciemne tło. */
+.hero-automatyka{ background-color:#1A222B; }
+.hero-automatyka .hero-copy{ max-width:620px; }
+@media (min-width:1340px){
+  .hero-automatyka{
+    padding:76px 0 72px;
+    background-image:
+      linear-gradient(90deg, rgba(26,34,43,.94) 0, rgba(26,34,43,.94) calc(50% + 10px), rgba(26,34,43,0) calc(50% + 230px)),
+      url("../img/automatyka-tlo.webp");
+    background-repeat:no-repeat;
+    background-position:0 0, right center;
+    background-size:100% 100%, auto 100%;
+  }
+}
 .hero-home{ padding:88px 0 150px; }
 .hero-home .hero-copy{ max-width:720px; }
 .hero-home h1{ font-size:clamp(2.2rem, 4.6vw, 3.4rem); }
