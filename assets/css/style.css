@@ -217,14 +217,22 @@ section{ position:relative; }
   .hero.hero-automatyka{ padding-bottom:calc(107vw + 12px); }
 }
 
-/* strona główna: frezarka z odkurzaczem na pętlach */
-.hero-home.hero-foto{ --foto-tlo:#20273E; --foto-cien:rgba(32,39,62,.88); --foto:url("../img/frezowanie-tlo.webp"); }
+/* strona główna: Przemysław i Antoni z rozdzielaczem i zieloną rurą.
+   Szeroki ekran: zdjęcie po prawej, tło sekcji = kolor tła zdjęcia (#191F26).
+   Węziej: zdjęcie pod tekstem (wersja przycięta do ludzi, góra wtapia się w tło),
+   podniesione o 86 px, bo tyle zasłaniają kafelki z atutami. */
+.hero-home.hero-foto{ --foto-tlo:#191F26; --foto-cien:rgba(25,31,38,.9); --foto:url("../img/zespol-tlo.webp"); }
 @media (min-width:761px) and (max-width:1239px){
-  .hero-home.hero-foto{ --foto-tlo:#1B2232; --foto-cien:rgba(27,34,50,.88); --foto:url("../img/frezowanie-tlo-tablet.webp"); }
+  .hero.hero-home.hero-foto{
+    background:var(--foto-tlo) url("../img/zespol-tlo-telefon.webp") right bottom 86px / min(100%, 760px) auto no-repeat;
+    padding-bottom:calc(min(100vw, 760px) * .56 + 86px);
+  }
 }
 @media (max-width:760px){
-  .hero-home.hero-foto{ --foto-tlo:#1D242F; --foto:url("../img/frezowanie-tlo-telefon.webp"); }
-  .hero.hero-home.hero-foto{ padding-bottom:calc(98vw + 12px); }
+  .hero.hero-home.hero-foto{
+    background:var(--foto-tlo) url("../img/zespol-tlo-telefon.webp") center bottom 86px / 100% auto no-repeat;
+    padding-bottom:calc(100vw * .56 + 86px);
+  }
 }
 .hero-home{ padding:88px 0 150px; }
 .hero-home .hero-copy{ max-width:720px; }
