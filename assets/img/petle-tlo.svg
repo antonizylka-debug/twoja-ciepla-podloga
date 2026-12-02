@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 700" fill="none" stroke="#FFFFFF" stroke-opacity=".075" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+  <!-- ślimak pętli ogrzewania podłogowego: zasilanie i powrót wchodzą od góry -->
+  <path d="M180 -20 V560 a60 60 0 0 0 60 60 H840"/>
+  <path d="M240 -20 V500 a60 60 0 0 0 60 60 H840"/>
+  <path d="M300 -20 V440 a60 60 0 0 0 60 60 H840"/>
+  <path d="M360 -20 V380 a60 60 0 0 0 60 60 H840"/>
+  <path d="M420 -20 V320 a60 60 0 0 0 60 60 H840"/>
+  <path d="M480 -20 V260 a60 60 0 0 0 60 60 H840"/>
+  <path d="M540 -20 V200 a60 60 0 0 0 60 60 H840"/>
+  <path d="M600 -20 V140 a60 60 0 0 0 60 60 H840"/>
+  <path d="M840 140 V720"/>
+  <path d="M780 200 V720"/>
+</svg>

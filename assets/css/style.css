@@ -177,29 +177,54 @@ section{ position:relative; }
 .hero .breadcrumb, .hero .breadcrumb a{ color:#C9D0D8; }
 
 /* strona główna: wyższy baner, lista atutów i ocena z Google */
-/* automatyka: baner TECH przyklejony do prawej krawędzi; lewa część banera ma kolor tła (#1A222B),
-   więc łączy się bez krawędzi. Pod tekstem lekkie przyciemnienie dla czytelności.
-   Węziej niż 1340 px termostat wchodziłby pod tekst, więc tam zostaje samo ciemne tło. */
-.hero-automatyka{ background-color:#1A222B; }
-.hero-automatyka .hero-copy{ max-width:620px; }
-/* telefon: pionowy baner (1080x1920) na pełną szerokość u dołu sekcji. Jego górne 40% ma kolor tła (#161C23),
-   więc tekst stoi na ciemnym, a zdjęcie z termostatem (dolne 60% = 107vw wysokości) zaczyna się pod przyciskami. */
-@media (max-width:760px){
-  .hero.hero-automatyka{
-    padding-bottom:calc(107vw + 12px);
-    background:#161C23 url("../img/automatyka-tlo-telefon.webp") center bottom / 100% auto no-repeat;
-  }
+/* tło z pętlami ogrzewania podłogowego: ciemnoszare rury na ciemnym, przy prawej krawędzi */
+.hero, .cta-block, .kontakt-blok{
+  background-image:url("../img/petle-tlo.svg");
+  background-repeat:no-repeat;
+  background-position:right -60px top -40px;
+  background-size:auto 130%;
 }
-@media (min-width:1340px){
-  .hero-automatyka{
-    padding:76px 0 72px;
+
+/* banery ze zdjęciem: trzy wersje (komputer / tablet / telefon), żeby zdjęcie nie znikało przy zwężaniu strony.
+   Lewa część każdego banera ma kolor tła sekcji; pod tekstem dodatkowe przyciemnienie dla czytelności. */
+.hero-foto{ --foto-tlo:#1B222B; background-color:var(--foto-tlo); }
+.hero-foto .hero-copy{ max-width:560px; }
+@media (min-width:761px){
+  .hero-foto{
     background-image:
-      linear-gradient(90deg, rgba(26,34,43,.94) 0, rgba(26,34,43,.94) calc(50% + 10px), rgba(26,34,43,0) calc(50% + 230px)),
-      url("../img/automatyka-tlo.webp");
+      linear-gradient(90deg, var(--foto-cien) 0, var(--foto-cien) var(--foto-tekst), transparent calc(var(--foto-tekst) + 240px)),
+      var(--foto);
     background-repeat:no-repeat;
     background-position:0 0, right center;
-    background-size:100% 100%, auto 100%;
+    background-size:100% 100%, cover;
+    --foto-tekst:calc(50% - 600px + 560px);
   }
+}
+@media (min-width:761px) and (max-width:1240px){
+  .hero-foto{ --foto-tekst:calc(24px + 520px); }
+  .hero-foto .hero-copy{ max-width:520px; }
+}
+@media (max-width:760px){
+  .hero.hero-foto{ background:var(--foto-tlo) var(--foto) center bottom / 100% auto no-repeat; }
+}
+
+/* automatyka: termostat TECH */
+.hero-automatyka{ --foto-tlo:#141B24; --foto-cien:rgba(20,27,36,.9); --foto:url("../img/automatyka-tlo.webp"); }
+@media (min-width:761px){ .hero-automatyka{ padding:76px 0 72px; } }
+@media (min-width:761px) and (max-width:1339px){ .hero-automatyka{ --foto:url("../img/automatyka-tlo-tablet.webp"); } }
+@media (max-width:760px){
+  .hero-automatyka{ --foto-tlo:#161C23; --foto:url("../img/automatyka-tlo-telefon.webp"); }
+  .hero.hero-automatyka{ padding-bottom:calc(107vw + 12px); }
+}
+
+/* strona główna: frezarka z odkurzaczem na pętlach */
+.hero-home.hero-foto{ --foto-tlo:#20273E; --foto-cien:rgba(32,39,62,.88); --foto:url("../img/frezowanie-tlo.webp"); }
+@media (min-width:761px) and (max-width:1239px){
+  .hero-home.hero-foto{ --foto-tlo:#1B2232; --foto-cien:rgba(27,34,50,.88); --foto:url("../img/frezowanie-tlo-tablet.webp"); }
+}
+@media (max-width:760px){
+  .hero-home.hero-foto{ --foto-tlo:#1D242F; --foto:url("../img/frezowanie-tlo-telefon.webp"); }
+  .hero.hero-home.hero-foto{ padding-bottom:calc(98vw + 12px); }
 }
 .hero-home{ padding:88px 0 150px; }
 .hero-home .hero-copy{ max-width:720px; }
@@ -615,7 +640,6 @@ a.atut:hover strong{ color:var(--accent-dark); }
 .site-footer{ background:#141A21; color:#AEB7C2; padding:60px 0 26px; font-size:.97rem; }
 .footer-grid{ display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr; gap:40px; margin-bottom:40px; }
 .footer-brand .brand{ color:#fff; }
-.footer-brand .brand{ display:inline-flex; background:#fff; padding:12px 16px; border-radius:var(--radius-md); }
 .footer-brand .brand-logo{ height:60px; }
 .footer-brand p{ margin-top:14px; max-width:34ch; color:#AEB7C2; }
 .footer-col h3, .footer-col h4{ font-family:var(--ff-head); font-size:1.05rem; font-weight:700; color:#fff; margin-bottom:14px; letter-spacing:0; }
