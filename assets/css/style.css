@@ -1025,3 +1025,7 @@ main:focus{ outline:none; }
 @media (max-width:820px){
   .porown-tabela, .harm-sterowanie, .konf{ grid-template-columns:1fr; }
 }
+
+/* wezwanie do kontaktu w treści artykułu */
+.wpis-cta{ font-weight:600; border-left:4px solid var(--accent, #C8102E); padding-left:14px; }
+.kontakt-mocne a{ color:#fff; text-decoration:underline; }
