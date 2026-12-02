@@ -654,6 +654,7 @@ a.atut:hover strong{ color:var(--accent-dark); }
   padding-top:22px; border-top:1px solid rgba(255,255,255,.1); font-size:.9rem; color:#8E98A4;
 }
 .footer-bottom a{ color:#C9D0D8; }
+.footer-autor{ color:#AEB7C2; }
 .footer-bottom a:hover{ color:#fff; }
 
 /* ---------- pasek na telefonie i przycisk do góry ---------- */
