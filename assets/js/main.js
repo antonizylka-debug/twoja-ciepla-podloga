@@ -62,12 +62,14 @@
      ========================================================================== */
   var ank = document.getElementById("ank");
   if(ank){
-    /* Adres, pod ktory leci zgloszenie. Pusty = tryb awaryjny: klient dostaje
-       gotowa wiadomosc do wyslania, wiec zapytanie nie przepada.
-       Po zalozeniu konta (np. Formspree) wpisz tu adres formularza.
-       MAIL_FIRMY pusty = wiadomosc idzie SMS-em na TEL_FIRMY. */
-    var ENDPOINT = "";
-    var MAIL_FIRMY = "";
+    /* Zgloszenie leci samo na maila firmy przez FormSubmit (formsubmit.co, bez konta).
+       Pierwsze zgloszenie wysyla na ten adres mail z linkiem "Activate Form":
+       trzeba go raz kliknac, potem zgloszenia przychodza od razu.
+       Gdy wysylka sie nie uda, klient dostaje gotowego maila do wyslania (MAIL_FIRMY),
+       wiec zapytanie nie przepada. ENDPOINT pusty = tylko tryb awaryjny.
+       Pusty MAIL_FIRMY = tryb awaryjny przez SMS na TEL_FIRMY. */
+    var MAIL_FIRMY = "podlogowkaiq@gmail.com";
+    var ENDPOINT = "https://formsubmit.co/ajax/" + MAIL_FIRMY;
     var TEL_FIRMY = "+48795737509";
     var KROKOW = 5;
     var krok = 1;
@@ -265,7 +267,7 @@
       return true;
     };
 
-    var doGory = function(){
+    var doAnkiety = function(){
       var top = ank.getBoundingClientRect().top + window.scrollY - 100;
       if(window.scrollY > top){ window.scrollTo({ top:top, behavior:"smooth" }); }
     };
@@ -273,11 +275,11 @@
     el("ankNext").addEventListener("click", function(){
       if(!sprawdz()){ return; }
       pokaz(krok + 1);
-      doGory();
+      doAnkiety();
     });
     el("ankBack").addEventListener("click", function(){
       pokaz(Math.max(1, krok - 1));
-      doGory();
+      doAnkiety();
     });
     el("ankDodajPoziom").addEventListener("click", function(){
       dodajPoziom();
@@ -328,6 +330,7 @@
         "Pomieszczenia:"
       ];
       s.dane.forEach(function(p){
+        if(p.wylewka){ opis.push("  Wylewka" + (p.poziom ? " (" + p.poziom + ")" : "") + ": " + p.wylewka); }
         p.pomieszczenia.forEach(function(r){
           opis.push("  - " + r.nazwa + (p.poziom ? " (" + p.poziom + ")" : "") +
             ": " + r.metraz + " m2" + (r.typ ? ", " + r.typ : "") + (r.podloga ? ", " + r.podloga : ""));
@@ -352,24 +355,62 @@
         awaryjny.textContent = MAIL_FIRMY ? "Wyślij zestawienie mailem" : "Wyślij zestawienie SMS-em";
       }
 
+      var blokAwaryjny = el("ankAwaryjnyBlok");
+      var tytulWyniku = el("ankTytulWyniku");
+      var info = el("ankKontaktInfo");
+
       if(ENDPOINT){
-        dane.podsumowanie = trescMaila;
+        /* Na czas wysylki: bez przycisku awaryjnego i bez drugiego klikniecia */
+        if(blokAwaryjny){ blokAwaryjny.hidden = true; }
+        if(tytulWyniku){ tytulWyniku.textContent = "Wysyłamy zapytanie…"; }
+        info.textContent = "To potrwa kilka sekund.";
+        el("ankSend").disabled = true;
+
+        /* Plaskie pola, zeby mail byl czytelny (FormSubmit robi z nich tabelke) */
+        var zgloszenie = {
+          _subject: temat,
+          _template: "table",
+          _honey: dane._honey || "",
+          "Imię i nazwisko": dane.imie || "",
+          "Telefon": "+48 " + (dane.telefon || ""),
+          "E-mail": dane.email || "-",
+          "Miasto": dane.miasto || "",
+          "Termin": dane.termin || "-",
+          "Łączny metraż": s.m2.toFixed(1).replace(".", ",") + " m²",
+          "Zestawienie": trescMaila
+        };
+        if(dane.email){ zgloszenie._replyto = dane.email; }
+
+        var stop = typeof AbortController === "function" ? new AbortController() : null;
+        var limit = setTimeout(function(){ if(stop){ stop.abort(); } }, 20000);
+
         fetch(ENDPOINT, {
           method: "POST",
           headers: { "Content-Type": "application/json", "Accept": "application/json" },
-          body: JSON.stringify(dane)
+          body: JSON.stringify(zgloszenie),
+          signal: stop ? stop.signal : undefined
         }).then(function(r){
-          if(!r.ok){ throw new Error("HTTP " + r.status); }
-          var b = document.getElementById("ankAwaryjnyBlok");
-          if(b){ b.hidden = true; }
+          return r.json().catch(function(){ return {}; }).then(function(j){
+            if(!r.ok || String(j.success) !== "true"){ throw new Error(j.message || ("HTTP " + r.status)); }
+          });
+        }).then(function(){
+          clearTimeout(limit);
+          if(tytulWyniku){ tytulWyniku.textContent = "Dziękujemy, zapytanie do nas dotarło"; }
+          info.textContent = "Przygotujemy wycenę i oddzwonimy na numer +48 " + (dane.telefon || "") + ".";
+          if(blokAwaryjny){ blokAwaryjny.hidden = true; }
         }).catch(function(){
-          var b = document.getElementById("ankAwaryjnyBlok");
-          if(b){ b.hidden = false; }
+          clearTimeout(limit);
+          el("ankSend").disabled = false;
+          if(tytulWyniku){ tytulWyniku.textContent = "Mamy komplet informacji"; }
+          info.textContent = "Nie udało się wysłać zapytania automatycznie.";
+          if(blokAwaryjny){ blokAwaryjny.hidden = false; }
         });
+      } else if(blokAwaryjny){
+        blokAwaryjny.hidden = false;
       }
 
       pokaz(KROKOW + 1);
-      doGory();
+      doAnkiety();
     });
 
     dodajPoziom();

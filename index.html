@@ -812,12 +812,12 @@
           <div class="ank-done-mark" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
           </div>
-          <h3 class="ank-q">Mamy komplet informacji</h3>
+          <h3 class="ank-q" id="ankTytulWyniku">Mamy komplet informacji</h3>
           <div class="ank-wynik" id="ankWynik"></div>
           <p class="ank-lead" id="ankKontaktInfo"></p>
-          <div class="ank-awaryjny" id="ankAwaryjnyBlok">
-            <p>Kliknij poniżej, a otworzy się gotowa wiadomość z Twoim zestawieniem. Wystarczy ją wysłać.</p>
-            <a class="btn btn-primary" id="ankAwaryjny" href="sms:+48795737509">Wyślij zestawienie SMS-em</a>
+          <div class="ank-awaryjny" id="ankAwaryjnyBlok" hidden>
+            <p>Kliknij poniżej, a otworzy się gotowy e-mail z Twoim zestawieniem. Wystarczy go wysłać. Możesz też po prostu zadzwonić.</p>
+            <a class="btn btn-primary" id="ankAwaryjny" href="mailto:podlogowkaiq@gmail.com">Wyślij zestawienie mailem</a>
           </div>
 
           <div class="ank-done-actions">
@@ -826,6 +826,7 @@
         </div>
 
         <p class="ank-error" id="ankError" role="alert"></p>
+        <input type="text" name="_honey" class="ank-miodek" tabindex="-1" autocomplete="off" aria-hidden="true">
 
         <div class="ank-nav">
           <button type="button" class="btn btn-ghost btn-sm" id="ankBack" hidden>&lsaquo; Wróć</button>

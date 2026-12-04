@@ -1078,3 +1078,6 @@ main:focus{ outline:none; }
   .ank-prawa .ank-foot{ text-align:left; }
 }
 .kontakt-pas .kontakt-blok p{ color:#fff; }
+
+/* pułapka na boty w ankiecie (FormSubmit odrzuca zgłoszenie z wypełnionym polem) */
+.ank-miodek{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
