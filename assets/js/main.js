@@ -324,6 +324,7 @@
         "Kim jest: " + (dane.kim || "-"),
         "Etap: " + (dane.etap || "-"),
         "Budynek: " + (dane.budynek || "-"),
+        "Na podlodze teraz: " + (dane.podloze || "-"),
         "Zrodlo ciepla: " + (dane.zrodlo || "-"),
         "Termin: " + (dane.termin || "-"),
         "",

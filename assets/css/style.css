@@ -1081,3 +1081,95 @@ main:focus{ outline:none; }
 
 /* pułapka na boty w ankiecie (FormSubmit odrzuca zgłoszenie z wypełnionym polem) */
 .ank-miodek{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+
+/* ==========================================================================
+   Strona główna według etapów świadomości (05.12.2026)
+   ========================================================================== */
+
+/* pierwszy ekran: tekst po lewej, zdjęcie z budowy po prawej (naturalne proporcje) */
+.hero.hero-realizacja{ background-color:#191F26; padding:80px 0 88px; }
+.hero-uklad{ display:grid; grid-template-columns:minmax(0,6fr) minmax(0,5fr); gap:56px; align-items:center; }
+.hero-realizacja .hero-copy{ max-width:620px; }
+.hero-realizacja h1{ font-size:clamp(2.4rem, 4.2vw, 3.7rem); margin-bottom:.42em; }
+.hero-nota{ margin:28px 0 0; padding-top:18px; border-top:1px solid var(--line-dark); font-size:.98rem; line-height:1.5; color:#AEB7C2; max-width:46ch; }
+.hero-zdjecie{ position:relative; z-index:1; margin:0; }
+.hero-zdjecie img{ display:block; width:100%; height:auto; border-radius:2px; }
+.hero-zdjecie figcaption{ margin-top:12px; font-size:.92rem; line-height:1.45; color:#AEB7C2; }
+
+/* na czym polega frezowanie + co sprawdzamy */
+.intro-grid .intro-foto{ margin-top:30px; }
+.intro-grid .intro-foto figcaption{ display:block; margin-top:10px; font-size:.95rem; line-height:1.45; }
+.sprawdzamy{ padding-top:22px; border-top:2px solid var(--ink); }
+.sprawdzamy h3{ margin-bottom:10px; font-size:1.45rem; }
+.sprawdzamy > p{ color:var(--ink-soft); }
+.sprawdzamy-lista{ counter-reset:spr; margin:20px 0 22px; padding:0; list-style:none; border-top:1px solid var(--line); }
+.sprawdzamy-lista li{ position:relative; counter-increment:spr; padding:14px 0 14px 46px; border-bottom:1px solid var(--line); color:var(--ink-soft); line-height:1.5; }
+.sprawdzamy-lista li::before{ content:counter(spr, decimal-leading-zero); position:absolute; left:0; top:15px; font-family:var(--ff-head); font-weight:800; font-size:1rem; color:var(--accent); }
+.sprawdzamy-lista b{ color:var(--ink); }
+.sprawdzamy .sekcja-dopisek{ margin-top:18px; }
+.remont-nawiazanie{ margin:56px 0 0; padding-top:22px; border-top:1px solid var(--line); font-size:1.05rem; color:var(--ink-soft); }
+.remont-nawiazanie b{ color:var(--ink); }
+.remont-nawiazanie a{ white-space:nowrap; font-weight:700; color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:4px; }
+.remont-nawiazanie a:hover{ color:var(--accent); }
+
+/* porównanie: rysunki przekroju nad tabelą */
+.przekroje-porownanie{ margin-bottom:56px; }
+
+/* realizacje: podpisy z linkiem, rozdzielacz w naturalnych proporcjach */
+.galeria-zdjec figcaption a, .manifold-link a{ font-weight:700; color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent); text-decoration-thickness:2px; text-underline-offset:3px; }
+.galeria-zdjec figcaption a:hover, .manifold-link a:hover{ color:var(--accent); }
+.manifold-wrap{ grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,.9fr); }
+.manifold-text p + p{ margin-top:12px; }
+.manifold-photo{ aspect-ratio:auto; overflow:visible; }
+.manifold-photo img{ display:block; height:auto; object-fit:initial; }
+.manifold-photo figcaption{ margin-top:10px; font-size:.95rem; line-height:1.45; color:var(--ink-soft); }
+
+/* o firmie: zdjęcie zespołu nad danymi firmy */
+.firma-foto{ max-width:520px; margin:0 0 26px; }
+.firma-foto img{ display:block; width:100%; height:auto; }
+
+/* wycena: obok formularza, co przygotować i jak wysłać zdjęcia */
+.ank-uklad{ display:grid; grid-template-columns:minmax(0,3fr) minmax(0,9fr); gap:40px; align-items:start; }
+.ank-uklad .ank-prawa{ margin-left:0; }
+.ank-bok{ position:sticky; top:120px; padding-top:22px; border-top:2px solid var(--ink); }
+.ank-bok h3{ margin-bottom:12px; font-size:1.15rem; }
+.ank-bok p{ font-size:.97rem; line-height:1.5; color:var(--ink-soft); }
+.ank-bok p a{ font-weight:700; color:var(--ink); text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:3px; overflow-wrap:anywhere; }
+.ank-bok-lista{ margin:0 0 30px; padding:0; list-style:none; border-top:1px solid var(--line); }
+.ank-bok-lista li{ padding:11px 0; border-bottom:1px solid var(--line); font-size:.97rem; line-height:1.45; color:var(--ink-soft); }
+.ank-bok-lista b{ color:var(--ink); }
+.ank-bok .ank-bok-tel{ margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+.ank-bok .ank-bok-tel a{ display:block; margin-top:2px; font-family:var(--ff-head); font-size:1.7rem; font-weight:800; color:var(--ink); text-decoration:none; }
+.ank-bok .ank-bok-tel a:hover{ color:var(--accent); }
+.ank-opcjonalne{ font-weight:400; font-size:.9em; color:var(--ink-faint); }
+
+@media (max-width:980px){
+  .hero-uklad{ grid-template-columns:1fr; gap:36px; }
+  .hero-zdjecie{ max-width:640px; }
+  .manifold-wrap{ grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); }
+  .ank-uklad{ grid-template-columns:1fr; gap:32px; }
+  .ank-bok{ position:static; max-width:620px; }
+}
+@media (max-width:760px){
+  .hero.hero-realizacja{ padding:44px 0 48px; }
+  .hero-realizacja h1{ font-size:clamp(2.05rem, 8.4vw, 2.6rem); }
+  .hero-nota{ margin-top:22px; }
+  .remont-nawiazanie{ margin-top:44px; }
+  .przekroje-porownanie{ margin-bottom:40px; }
+}
+/* telefon: zdjęcie zaraz pod tytułem, żeby było widać je na pierwszym ekranie (przycisk wyceny jest w dolnym pasku) */
+@media (max-width:760px){
+  .hero.hero-realizacja{ padding-top:32px; }
+  .hero-realizacja .hero-uklad{ display:flex; flex-direction:column; gap:0; }
+  .hero-realizacja .hero-copy{ display:contents; }
+  .hero-realizacja h1{ order:1; margin-bottom:20px; }
+  .hero-realizacja .hero-zdjecie{ order:2; margin:0 0 24px; }
+  .hero-realizacja .hero-zdjecie figcaption{ margin-top:8px; font-size:.85rem; }
+  .hero-realizacja .lede{ order:3; }
+  .hero-realizacja .hero-actions{ order:4; }
+  .hero-realizacja .hero-nota{ order:5; }
+}
+/* telefon i tablet: najpierw formularz (tam prowadzi przycisk „Zapytaj o wycenę”), wskazówki pod nim */
+@media (max-width:980px){
+  .ank-uklad .ank-bok{ order:2; }
+}
