@@ -470,23 +470,6 @@ a.card:hover h2, a.card:hover h3{ color:var(--accent); }
 .manifold-photo img{ width:100%; height:100%; object-fit:cover; }
 
 /* ---------- o firmie ---------- */
-.firma{ display:grid; grid-template-columns:minmax(0,3fr) minmax(0,9fr); gap:40px; align-items:start; }
-.firma-bok{ position:sticky; top:120px; }
-.firma-tekst > p{ color:var(--ink-soft); font-size:1.08rem; max-width:62ch; }
-.firma-tekst > p:first-of-type{ color:var(--ink); font-size:1.3rem; line-height:1.5; }
-.firma-powody{ display:grid; grid-template-columns:1fr 1fr; gap:0 40px; margin-top:40px; border-top:2px solid var(--ink); }
-.firma-powody li{ display:block; padding:22px 0; border-bottom:1px solid var(--line); }
-.firma-powody svg{ display:none; }
-.firma-powody b{ display:block; font-family:var(--ff-head); font-size:1.2rem; font-weight:700; color:var(--ink); }
-.firma-powody span{ display:block; margin-top:4px; color:var(--ink-soft); font-size:1rem; line-height:1.5; }
-.dane-firmy{ padding:0; }
-.dane-firmy h3{ margin-bottom:14px; font-size:1.05rem; }
-.dane-firmy dl{ display:grid; grid-template-columns:1fr; gap:0; margin:0 0 22px; border-top:1px solid var(--line); }
-.dane-firmy dt{ padding-top:12px; font-size:.86rem; color:var(--ink-faint); }
-.dane-firmy dd{ margin:0; padding-bottom:12px; border-bottom:1px solid var(--line); font-weight:600; color:var(--ink); }
-.dane-firmy dd a{ font-family:var(--ff-head); font-size:1.25rem; font-weight:800; color:var(--ink); }
-.dane-firmy dd a:hover{ color:var(--accent); }
-.dane-firmy .btn{ width:100%; }
 
 /* ---------- informacja ---------- */
 .info-note{
@@ -729,9 +712,7 @@ main:focus{ outline:none; }
   .naglowek{ grid-template-columns:1fr; gap:10px; margin-bottom:48px; }
   .naglowek-etykieta{ padding-top:0; }
   .intro-grid, .faq-uklad, .kontakt-blok{ grid-template-columns:1fr; gap:40px; }
-  .firma{ grid-template-columns:1fr; gap:32px; }
-  .firma-bok, .faq-uklad .faq-bok{ position:static; }
-  .firma-bok{ order:2; }
+  .faq-uklad .faq-bok{ position:static; }
   .przekroje{ grid-template-columns:1fr; gap:24px; }
   .liczby{ grid-template-columns:1fr 1fr; }
   .liczby li:nth-child(3){ border-left:0; padding-left:0; }
@@ -766,7 +747,7 @@ main:focus{ outline:none; }
   .przekroj{ padding:22px 18px 24px; }
   .przekroj-tytul{ flex-direction:column; gap:4px; }
   .przekroj svg text{ font-size:19px; }
-  .grid-3, .grid-2, .uslugi, .poradnik-lista, .wiedza, .firma-powody{ grid-template-columns:1fr; }
+  .grid-3, .grid-2, .uslugi, .poradnik-lista, .wiedza{ grid-template-columns:1fr; }
   .wiedza{ gap:40px; }
   .uslugi-lista a{ grid-template-columns:minmax(0,1fr) 32px; gap:8px 16px; padding:24px 0; }
   .uslugi-lista a::before{ grid-column:1 / -1; }
@@ -1154,7 +1135,7 @@ main:focus{ outline:none; }
   .hero.hero-home.hero-foto{
     background:
       linear-gradient(90deg, #191F26 0, #191F26 44%, rgba(25,31,38,0) 56%),
-      url("../img/zespol-tlo-telefon.webp") right bottom / auto 88% no-repeat,
+      url("../img/zespol-tlo-telefon.webp") right bottom / auto min(88%, 572px) no-repeat,
       #191F26;
     padding:88px 0 96px;
   }
@@ -1169,3 +1150,33 @@ main:focus{ outline:none; }
 }
 /* wąski telefon (360): tytuł w 3 liniach, żeby ludzie z rozdzielaczem weszli na pierwszy ekran */
 @media (max-width:400px){ .hero-home h1{ font-size:clamp(1.85rem, 8.4vw, 2.6rem); } }
+
+/* O firmie (05.12 wieczór): zdjęcie zespołu obok krótkiego opisu, 4 konkrety, przycisk do wyceny, dane firmy w jednym pasku */
+.onas{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:64px; align-items:center; }
+.onas-foto{ margin:0; }
+.onas-foto img{ width:100%; height:auto; }
+.onas-lead{ margin:0; font-size:1.22rem; line-height:1.55; color:var(--ink); max-width:52ch; }
+.onas-fakty{ display:grid; grid-template-columns:1fr 1fr; gap:0 36px; margin:32px 0 0; padding:0; list-style:none; border-top:2px solid var(--ink); }
+.onas-fakty li{ padding:20px 0; border-bottom:1px solid var(--line); }
+.onas-fakty b{ display:block; font-family:var(--ff-head); font-size:1.15rem; font-weight:700; color:var(--ink); }
+.onas-fakty span{ display:block; margin-top:4px; color:var(--ink-soft); font-size:.98rem; line-height:1.5; }
+.onas-cta{ display:flex; flex-wrap:wrap; align-items:center; gap:14px 28px; margin-top:32px; }
+.onas-tel{ display:flex; flex-direction:column; line-height:1.1; color:var(--ink); }
+.onas-tel small{ font-size:.92rem; color:var(--ink-faint); margin-bottom:4px; }
+.onas-tel b{ font-family:var(--ff-head); font-size:1.6rem; font-weight:800; }
+.onas-tel:hover b{ color:var(--accent); }
+.onas-dane{ display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr) minmax(0,1.3fr) minmax(0,.8fr); gap:0 32px; margin:56px 0 0; border-top:1px solid var(--line-strong); }
+.onas-dane div{ padding-top:16px; }
+.onas-dane dt{ font-size:.86rem; color:var(--ink-faint); }
+.onas-dane dd{ margin:2px 0 0; font-weight:600; color:var(--ink); }
+@media (max-width:980px){
+  .onas{ grid-template-columns:1fr; gap:36px; }
+  .onas-foto{ max-width:620px; }
+  .onas-dane{ grid-template-columns:1fr 1fr; gap:0 24px; }
+  .onas-dane div{ padding:14px 0; border-bottom:1px solid var(--line); }
+}
+@media (max-width:560px){
+  .onas-fakty{ grid-template-columns:1fr; }
+  .onas-dane{ margin-top:40px; grid-template-columns:1fr; }
+  .onas-cta .btn{ width:100%; }
+}
