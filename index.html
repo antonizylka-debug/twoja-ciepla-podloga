@@ -21,8 +21,8 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700;800&amp;family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2026120504">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=2026120601">
 
 <script type="application/ld+json">
 {
@@ -195,27 +195,37 @@
 <main id="tresc" tabindex="-1">
 
   <!-- Pierwszy ekran: od razu widać, co robimy (frezowanie w istniejącej posadzce), ludzie z firmy i przycisk do wyceny -->
-  <section class="hero hero-home hero-foto">
+  <section class="hero hero-home">
     <div class="container">
       <div class="hero-copy">
         <h1>Frezowanie pod ogrzewanie podłogowe <span class="akcent">w&nbsp;istniejącej posadzce</span></h1>
         <p class="lede">Robimy wodne ogrzewanie podłogowe bez skuwania i bez nowej wylewki. Frezarką wycinamy w obecnej wylewce rowki ok.&nbsp;2&nbsp;cm, układamy w nich rury i podłączamy pętle do rozdzielacza. Podłoga zostaje na tym samym poziomie.</p>
         <div class="hero-actions">
           <a href="#analiza" class="btn btn-primary">Zapytaj o bezpłatną wycenę</a>
-          <a href="tel:+48795737509" class="hero-tel"><small>albo zadzwoń</small><b>795 737 509</b></a>
+          <a href="tel:+48795737509" class="btn btn-ghost hero-tel">Zadzwoń: 795 737 509</a>
         </div>
         <p class="hero-nota">Do wstępnej wyceny wystarczą miejscowość, przybliżony metraż i kilka zdjęć posadzki.</p>
+        <ul class="hero-plusy">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bez skuwania</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Bez nowej wylewki</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Cała Polska</li>
+        </ul>
       </div>
+      <figure class="hero-foto-karta">
+        <img width="1060" height="845" src="assets/img/zespol-tlo-telefon.webp" alt="Zespół Podłogówki IQ z rozdzielaczem i zwojem zielonej rury" fetchpriority="high">
+        <div class="hero-dymek hero-dymek-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Poziom podłogi bez zmian</b>Progi i drzwi zostają takie, jakie są</span></div>
+        <div class="hero-dymek hero-dymek-2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Izolacja zostaje</b>Nie kujemy posadzki</span></div>
+      </figure>
     </div>
   </section>
 
   <div class="liczby-pas">
     <div class="container">
       <ul class="liczby">
-        <li><b>ok. 2 <em>cm</em></b><span>tyle ma rowek w wylewce, więc podłoga się nie podnosi</span></li>
-        <li><b>100 <em>m²</em></b><span>tyle frezujemy i montujemy w jeden dzień</span></li>
-        <li><b>7:00</b><span>o tej godzinie ekipa zawsze zaczyna pracę</span></li>
-        <li><b>Cała Polska</b><span>kilka ekip z własnym sprzętem</span></li>
+        <li><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h6v7h8V8h6M2 20h20"/><circle cx="12" cy="11.5" r="1.6"/></svg></span><b>ok. 2 <em>cm</em></b><span>tyle ma rowek w wylewce, więc podłoga się nie podnosi</span></li>
+        <li><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8.5 15.500 15.500 8.500M11 8.500h4.500V13M8.500 11v4.500H13"/></svg></span><b>100 <em>m²</em></b><span>tyle frezujemy i montujemy w jeden dzień</span></li>
+        <li><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12V6.500M12 12l-3.200 4.800"/></svg></span><b>7:00</b><span>o tej godzinie ekipa zawsze zaczyna pracę</span></li>
+        <li><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.500s7-6.300 7-11.700a7 7 0 1 0-14 0c0 5.400 7 11.700 7 11.700z"/><circle cx="12" cy="9.800" r="2.500"/></svg></span><b>Cała Polska</b><span>kilka ekip z własnym sprzętem</span></li>
       </ul>
     </div>
   </div>
@@ -226,7 +236,7 @@
       <div class="naglowek">
         <p class="naglowek-etykieta">Na czym to polega</p>
         <div>
-          <h2>Rury chowamy w&nbsp;wylewce, która już leży</h2>
+          <h2 class="kropka">Rury chowamy w&nbsp;wylewce, <span class="zazn">która już leży</span></h2>
         </div>
       </div>
       <div class="intro-grid">
@@ -262,7 +272,7 @@
       <div class="naglowek">
         <p class="naglowek-etykieta">Porównanie</p>
         <div>
-          <h2>Frezowanie czy tradycyjna podłogówka?</h2>
+          <h2><span class="zazn">Frezowanie</span> czy tradycyjna podłogówka?</h2>
           <p class="lede">Tradycyjnie rury kładzie się na izolacji i zalewa grubą warstwą jastrychu. W domu, w którym już mieszkasz, oznacza to skucie posadzki albo wyższą podłogę i progi, a do tego tygodnie schnięcia nowej wylewki. Frezowanie omija te etapy.</p>
         </div>
       </div>
@@ -353,19 +363,19 @@
       <div class="naglowek">
         <p class="naglowek-etykieta">Usługi</p>
         <div>
-          <h2>Co dla Ciebie zrobimy</h2>
+          <h2 class="kropka">Co <span class="zazn">dla Ciebie</span> zrobimy</h2>
           <p class="lede">Możesz zamówić samo frezowanie albo całą instalację od projektu po podłączenie. Wszystko robi jedna ekipa.</p>
         </div>
       </div>
       <ul class="uslugi-lista">
-        <li><a href="#cennik"><span class="ul-nazwa">Frezowanie posadzki pod rury</span><span class="ul-opis">Rowki ok. 2 cm w Twojej wylewce, z odkurzaczem przemysłowym przy frezarce. Samo frezowanie to nawet 200 m² dziennie.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
-        <li><a href="#proces"><span class="ul-nazwa">Montaż ogrzewania podłogowego</span><span class="ul-opis">Układamy rury w rowkach, pokrywamy je klejem i tego samego dnia podłączamy pętle do rozdzielacza. Na koniec próba szczelności.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
-        <li><a href="automatyka.html"><span class="ul-nazwa">Automatyka ogrzewania</span><span class="ul-opis">Przewodowe termostaty w pokojach i sterownik TECH przy rozdzielaczu. Montujemy je na końcu, kiedy się wprowadzasz.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
-        <li><a href="#analiza"><span class="ul-nazwa">Montaż kotłowni</span><span class="ul-opis">Montujemy i modernizujemy kotłownie CO w domach. Możemy zrobić je razem z podłogówką, wtedy cała robota trwa 3–4 dni.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
-        <li><a href="#analiza"><span class="ul-nazwa">Instalacje wod-kan</span><span class="ul-opis">Robimy instalacje wodne i kanalizacyjne. Zakres i cenę ustalamy przy wycenie.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
-        <li><a href="usuwanie-kleju.html"><span class="ul-nazwa">Usuwanie kleju po płytkach</span><span class="ul-opis">Stary klej po płytkach i wykładzinie zdejmujemy szlifowaniem z odciągiem pyłu. Przy podłogówce robimy to w tym samym wejściu.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
-        <li><a href="masy-samopoziomujace.html"><span class="ul-nazwa">Wylewki samopoziomujące</span><span class="ul-opis">Wylewamy masę, która sama się rozlewa i daje równe podłoże pod płytki, panele, winyl czy deskę.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
-        <li><a href="czy-frezowane-ogrzewanie-podlogowe-sprawdzi-sie-w-bloku.html"><span class="ul-nazwa">Ogrzewanie podłogowe w bloku</span><span class="ul-opis">Frezujemy w mieszkaniach w bloku, bez skuwania i bez podnoszenia podłogi. Pył idzie prosto do odkurzacza, a prace można podzielić na etapy.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
+        <li><a href="#cennik"><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="6.500"/><circle cx="12" cy="12" r="1.800"/><path d="M12 5.500V2.500M12 21.500v-3M5.500 12h-3M21.500 12h-3M7.400 7.400 5.300 5.300M18.700 18.700l-2.100-2.100M16.600 7.400l2.100-2.100M5.300 18.700l2.100-2.100"/></svg></span><span class="ul-nazwa">Frezowanie posadzki pod rury</span><span class="ul-opis">Rowki ok. 2 cm w Twojej wylewce, z odkurzaczem przemysłowym przy frezarce. Samo frezowanie to nawet 200 m² dziennie.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
+        <li><a href="#proces"><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h14.500a3.500 3.500 0 0 1 0 7h-11a3.500 3.500 0 0 0 0 7H21"/></svg></span><span class="ul-nazwa">Montaż ogrzewania podłogowego</span><span class="ul-opis">Układamy rury w rowkach, pokrywamy je klejem i tego samego dnia podłączamy pętle do rozdzielacza. Na koniec próba szczelności.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
+        <li><a href="automatyka.html"><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7.500h8M8.500 15.500h2M13.500 15.500h2"/><path d="M8 11h5"/></svg></span><span class="ul-nazwa">Automatyka ogrzewania</span><span class="ul-opis">Przewodowe termostaty w pokojach i sterownik TECH przy rozdzielaczu. Montujemy je na końcu, kiedy się wprowadzasz.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
+        <li><a href="#analiza"><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c.6 3.600 5.500 5.600 5.500 11a5.500 5.500 0 0 1-11 0c0-2 .9-3.400 2-4.500.3 1.500 1 2.300 2 2.700C10 9 10.500 5.500 12 3z"/></svg></span><span class="ul-nazwa">Montaż kotłowni</span><span class="ul-opis">Montujemy i modernizujemy kotłownie CO w domach. Możemy zrobić je razem z podłogówką, wtedy cała robota trwa 3–4 dni.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
+        <li><a href="#analiza"><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6.500 6.700 6.500 11.300a6.500 6.500 0 0 1-13 0C5.500 9.700 12 3 12 3z"/><path d="M9 14.500a3 3 0 0 0 3 3"/></svg></span><span class="ul-nazwa">Instalacje wod-kan</span><span class="ul-opis">Robimy instalacje wodne i kanalizacyjne. Zakres i cenę ustalamy przy wycenie.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
+        <li><a href="usuwanie-kleju.html"><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v5H5zM12 9v4M10 13h4v8h-4z"/></svg></span><span class="ul-nazwa">Usuwanie kleju po płytkach</span><span class="ul-opis">Stary klej po płytkach i wykładzinie zdejmujemy szlifowaniem z odciągiem pyłu. Przy podłogówce robimy to w tym samym wejściu.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
+        <li><a href="masy-samopoziomujace.html"><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8c3-3 6 3 9 0s6 3 9 0M3 14h18M3 19h18"/></svg></span><span class="ul-nazwa">Wylewki samopoziomujące</span><span class="ul-opis">Wylewamy masę, która sama się rozlewa i daje równe podłoże pod płytki, panele, winyl czy deskę.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
+        <li><a href="czy-frezowane-ogrzewanie-podlogowe-sprawdzi-sie-w-bloku.html"><span class="ikona" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v17M3 21h18M9 7.500h1.500M13.500 7.500H15M9 12h1.500M13.500 12H15M10.500 21v-4h3v4"/></svg></span><span class="ul-nazwa">Ogrzewanie podłogowe w bloku</span><span class="ul-opis">Frezujemy w mieszkaniach w bloku, bez skuwania i bez podnoszenia podłogi. Pył idzie prosto do odkurzacza, a prace można podzielić na etapy.</span><span class="ul-strzalka" aria-hidden="true">→</span></a></li>
       </ul>
     </div>
   </section>
@@ -375,7 +385,7 @@
       <div class="naglowek">
         <p class="naglowek-etykieta">Krok po kroku</p>
         <div>
-          <h2>Jak pracujemy</h2>
+          <h2 class="kropka">Jak <span class="zazn">pracujemy</span></h2>
           <p class="lede">Od pierwszego telefonu do instalacji gotowej pod posadzkę. Szczegóły techniczne opisaliśmy w <a href="kompendium-wiedzy.html">kompendium wiedzy</a>.</p>
         </div>
       </div>
@@ -411,7 +421,7 @@
       <div class="naglowek">
         <p class="naglowek-etykieta">Cennik</p>
         <div>
-          <h2>Ile kosztuje frezowanie pod ogrzewanie podłogowe</h2>
+          <h2><span class="zazn">Ile kosztuje</span> frezowanie pod ogrzewanie podłogowe?</h2>
           <p class="lede">Podajemy stawkę wprost, bez „zadzwoń po cenę”.</p>
         </div>
       </div>
@@ -456,7 +466,7 @@
       <div class="naglowek">
         <p class="naglowek-etykieta">Bezpłatna wycena</p>
         <div>
-          <h2>Wycena ogrzewania podłogowego w 3 minuty</h2>
+          <h2 class="kropka">Wycena ogrzewania podłogowego <span class="zazn">w&nbsp;3&nbsp;minuty</span></h2>
           <p class="lede">Rozpisz pomieszczenia, a wrócimy z wyceną i planem pętli. Niczego nie podpisujesz i do niczego się nie zobowiązujesz.</p>
         </div>
       </div>
@@ -640,7 +650,7 @@
       <div class="naglowek">
         <p class="naglowek-etykieta">Z naszych budów</p>
         <div>
-          <h2>Realizacje ogrzewania podłogowego</h2>
+          <h2 class="kropka"><span class="zazn">Realizacje</span> ogrzewania podłogowego</h2>
           <p class="lede">Zdjęcia i filmy nagrywamy sami, na miejscu, telefonem. Żadnych zdjęć z banku ani wizualizacji.</p>
         </div>
       </div>
@@ -789,7 +799,7 @@
       <div class="naglowek">
         <p class="naglowek-etykieta">O firmie</p>
         <div>
-          <h2>Frezujemy pod podłogówkę od ponad 10 lat</h2>
+          <h2 class="kropka">Frezujemy pod podłogówkę <span class="zazn">od ponad 10&nbsp;lat</span></h2>
         </div>
       </div>
       <div class="onas">
@@ -822,7 +832,7 @@
   <section class="section" id="faq">
     <div class="container faq-uklad">
       <div class="faq-bok">
-        <h2>Najczęstsze pytania o frezowanie</h2>
+        <h2 class="kropka">Najczęstsze <span class="zazn">pytania</span> o&nbsp;frezowanie</h2>
         <p class="lede">Więcej odpowiedzi znajdziesz w <a href="kompendium-wiedzy.html#faq-pelne">pełnym FAQ w kompendium</a>.</p>
         <div class="faq-pomoc">
           <p>Nie ma tu Twojego pytania? Zadzwoń, doradzimy, zanim cokolwiek zamówisz.</p>
@@ -875,7 +885,7 @@
       <div class="naglowek">
         <p class="naglowek-etykieta">Poradnik i narzędzia</p>
         <div>
-          <h2>Sprawdź wszystko, zanim zadzwonisz</h2>
+          <h2 class="kropka">Sprawdź wszystko, <span class="zazn">zanim zadzwonisz</span></h2>
           <p class="lede">Zebraliśmy wiedzę z ponad 10 lat pracy i przygotowaliśmy proste kalkulatory. Bez zapisywania się i bez podawania danych.</p>
         </div>
       </div>
@@ -994,6 +1004,6 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="assets/js/main.js?v=2026120504"></script>
+<script src="assets/js/main.js?v=2026120601"></script>
 </body>
 </html>
