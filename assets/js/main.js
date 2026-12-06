@@ -327,6 +327,7 @@
         "Na podlodze teraz: " + (dane.podloze || "-"),
         "Zrodlo ciepla: " + (dane.zrodlo || "-"),
         "Termin: " + (dane.termin || "-"),
+        "Skad o nas wie: " + (dane.skad || "-"),
         "",
         "Pomieszczenia:"
       ];
@@ -377,6 +378,7 @@
           "E-mail": dane.email || "-",
           "Miasto": dane.miasto || "",
           "Termin": dane.termin || "-",
+          "Skąd o nas wie": dane.skad || "-",
           "Łączny metraż": s.m2.toFixed(1).replace(".", ",") + " m²",
           "Zestawienie": trescMaila
         };

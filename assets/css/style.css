@@ -1591,3 +1591,85 @@ body:has(.hero-home) .topbar .container > :first-child{ visibility:hidden; } /* 
   .hero.hero-home{ padding-top:20px; }
   .faq-uklad .faq-bok .lede{ margin-bottom:28px; }
 }
+
+/* ==========================================================================
+   MNIEJ OZDOBNIKÓW (06.12.2026, v6): bez ikon w kafelkach, dymków, połysku
+   i cieni. Zamiast tego zdjęcia z budów, linie i mniejsze zaokrąglenia.
+   Kolory, czcionka i gradient w tle pierwszego ekranu bez zmian.
+   ========================================================================== */
+
+/* pierwszy ekran */
+.btn-primary{ box-shadow:none; }
+.btn-primary::after{ content:none; }
+.btn, .pasek-mobilny a, .nav-toggle{ border-radius:10px; }
+.hero:not(.hero-foto) .eyebrow{ display:block; padding:0; border-radius:0; background:none; font-size:1rem; }
+.hero:not(.hero-foto) .eyebrow::before{ content:none; }
+.hero-foto-karta img{ border-radius:12px; box-shadow:none; }
+
+/* liczby: jeden rząd oddzielony liniami */
+.liczby{ gap:0; border-top:2px solid var(--ink); border-bottom:1px solid var(--line-strong); }
+.liczby li:nth-child(n){ padding:26px 24px 28px; border:0; border-left:1px solid var(--line-strong); border-radius:0; background:none; box-shadow:none; }
+.liczby li:first-child{ padding-left:0; border-left:0; }
+.liczby b{ font-size:2.2rem; }
+
+/* usługi: dwie główne ze zdjęciem, reszta jako spis */
+.uslugi-lista{ grid-template-columns:1fr 1fr; gap:0 40px; }
+.uslugi-lista li:nth-child(n){ grid-column:auto; border-top:1px solid var(--line-strong); }
+.uslugi-lista li.ul-foto{ border-top:0; padding-bottom:44px; }
+.uslugi-lista li:nth-child(n) a{ display:grid; grid-template-columns:minmax(0,1fr) auto; align-content:start; gap:6px 20px; padding:24px 0 28px; border:0; border-radius:0; background:none; box-shadow:none; }
+.uslugi-lista li.ul-foto a{ padding:0; }
+.uslugi-lista img{ grid-column:1 / -1; width:100%; height:auto; margin-bottom:14px; border-radius:12px; }
+.uslugi-lista li:nth-child(n) .ul-nazwa{ grid-column:1; grid-row:auto; font-size:1.25rem; color:var(--ink); }
+.uslugi-lista li.ul-foto .ul-nazwa{ font-size:1.6rem; }
+.uslugi-lista li:nth-child(n) .ul-opis{ grid-column:1; grid-row:auto; max-width:54ch; font-size:1rem; color:var(--ink-soft); }
+.uslugi-lista li:nth-child(n) .ul-strzalka{ grid-column:2; grid-row:auto; margin:0; align-self:start; color:var(--accent); }
+.uslugi-lista li:nth-child(n) a:hover .ul-nazwa{ color:var(--accent); }
+
+/* jak pracujemy */
+.steps{ gap:32px; }
+.step, .section-dark .step{ padding:20px 0 0; border:0; border-top:2px solid var(--ink); border-radius:0; box-shadow:none; }
+.step::before{ content:none; }
+.step-num, .section-dark .step-num{ display:block; width:auto; height:auto; margin-bottom:10px; border-radius:0; background:none; color:var(--accent); font-size:1.05rem; }
+.step h3{ padding-top:0; }
+
+/* ramki: mniejsze zaokrąglenie, bez cieni */
+.przekroj, .porownanie-wrap, .wiedza-karta, .card, .price-card, .price-card.featured{ box-shadow:none; }
+.przekroj-frezowanie{ box-shadow:0 0 0 1px var(--accent); }
+.sprawdzamy, .przekroj, .porownanie-wrap, .price-card, .wiedza-karta, .ank, .quote-card, .compendium-banner, .cta-block,
+.kontakt-pas .kontakt-blok, .kontakt-blok.kontakt-side, .porown-kol, .konf-wynik, .narz-spis a, .intro-box, .ank-awaryjny, .info-note,
+.card, .grid-3 > .card, .grid-3 > .card + .card, .poradnik-lista .card, .card[style*="padding:0"]{ border-radius:14px; }
+.remont-nawiazanie, .proces-nota, .section-dark .proces-nota{ border-radius:12px; }
+.intro-foto img, .onas-foto img, .galeria-zdjec img, .film video, .manifold-photo img, .kb-section img{ border-radius:12px; }
+.card-icon{ display:none; }
+.section .eyebrow, .section .eyebrow.on-dark{ font-size:.95rem; letter-spacing:0; text-transform:none; }
+
+/* o firmie */
+.onas-fakty{ gap:0 32px; border-top:1px solid var(--line-strong); }
+.onas-fakty li{ padding:16px 0; border-bottom:1px solid var(--line-strong); border-radius:0; background:none; }
+
+/* pytania: spis z liniami */
+.faq-list{ gap:0; border-top:2px solid var(--ink); }
+.faq-item, .faq-item:not([open]), .faq-item[open]{ border:0; border-bottom:1px solid var(--line-strong); border-radius:0; background:none; box-shadow:none; }
+.faq-q{ padding:20px 4px; }
+.faq-a{ padding:0 4px 22px; }
+
+@media (max-width:980px){
+  .liczby li:nth-child(3){ padding-left:0; border-left:0; }
+  .liczby li:nth-child(n+3){ border-top:1px solid var(--line-strong); }
+  .uslugi-lista{ gap:0 28px; }
+}
+@media (max-width:760px){
+  .hero:not(.hero-foto) .eyebrow{ margin-bottom:10px; font-size:.92rem; }
+  .liczby li:nth-child(n){ padding:18px 14px 20px; }
+  .liczby li:nth-child(odd){ padding-left:0; }
+  .liczby b{ font-size:1.6rem; }
+  .uslugi-lista{ grid-template-columns:1fr; }
+  .uslugi-lista li.ul-foto{ padding-bottom:30px; }
+  .uslugi-lista li:nth-child(n) a{ padding:18px 0 20px; }
+  .uslugi-lista li.ul-foto a{ padding:0; }
+  .uslugi-lista li.ul-foto .ul-nazwa{ font-size:1.35rem; }
+  .steps{ gap:26px; }
+  .step, .section-dark .step, .step:last-child{ padding:16px 0 0; border-top:1px solid var(--line-strong); }
+  .step-num, .section-dark .step-num{ position:static; width:auto; height:auto; margin-bottom:6px; background:none; color:var(--accent); }
+  .step h3{ padding-top:0; }
+}
