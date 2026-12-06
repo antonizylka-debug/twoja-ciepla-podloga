@@ -134,3 +134,27 @@
   .podstrona .poradnik-card img{ width:calc(100% + 48px); margin-inline:-24px; }
   .p-kalk.section{ padding-top:8px; }
 }
+
+/* film w karcie poradnika: cały kadr, stoi na dole karty */
+.podstrona .karta-film{ display:block; width:62%; height:auto; margin:auto auto 0; border-radius:20px 20px 0 0; }
+
+/* automatyka: schemat */
+.p-jak{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:center; }
+.p-jak-rys{ padding:20px 20px 0; border-radius:32px; background:var(--accent); overflow:hidden; }
+.p-schemat{ display:block; width:100%; height:auto; }
+.p-schemat text{ font-family:var(--ff-head); text-anchor:middle; }
+.p-schemat .t{ font-size:27px; font-weight:700; fill:#fff; }
+.p-schemat .t.l{ text-anchor:start; }
+.p-schemat .t.m{ font-size:23px; font-weight:600; }
+.p-schemat .st{ font-size:46px; font-weight:800; letter-spacing:-.03em; fill:#0E1423; }
+.p-schemat .kabel{ stroke:#fff; stroke-width:4; fill:none; }
+.p-schemat .plynie{ stroke-dasharray:34 12; animation:plynie 1.6s linear infinite; }
+@keyframes plynie{ to{ stroke-dashoffset:-46; } }
+.p-jak-lista{ counter-reset:j; display:grid; margin-top:28px; }
+.p-jak-lista li{ counter-increment:j; position:relative; padding:22px 0 22px 60px; border-top:1px solid var(--line-strong); color:var(--ink-soft); }
+.p-jak-lista li::before{ content:counter(j); position:absolute; left:0; top:18px; font-size:2rem; font-weight:800; line-height:1.2; letter-spacing:-.04em; color:var(--accent); }
+.p-jak-lista b{ display:block; margin-bottom:4px; font-size:1.2rem; color:var(--ink); }
+.p-tylko-test{ display:none; }
+.wersja-testowa .p-tylko-test{ display:block; }
+@media (max-width:980px){ .p-jak{ grid-template-columns:minmax(0,1fr); gap:36px; } .p-jak-rys{ max-width:560px; } }
+@media (max-width:760px){ .p-jak > :last-child{ order:-1; } .p-jak-rys{ padding:12px 8px 0; border-radius:26px; } }

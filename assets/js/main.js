@@ -773,7 +773,22 @@ window.PIQ = (function(){
     };
   }
 
-  return { slimak: slimak };
+  /* to samo w wysokim, wąskim polu (telefon): pierścienie liczone z szerokości, w środku rura zawraca w S */
+  function slimakPion(X, Y, szer, wys, odstep, wejscie){
+    var m = Math.max(1, Math.round((szer / odstep - 4.6) / 4)), d = szer / (4 * m + 4.6);
+    var L = X + 1.3 * d, P = X + szer - 1.3 * d, D = Y + wys - 1.3 * d, G = Y + 1.3 * d, start = Y - wejscie;
+    var tor = function(prz){
+      var p = [[L + prz, start]];
+      for(var k = 0; k < m; k++){
+        var o = 2 * k * d + prz;
+        p.push([L + o, D - o], [P - o, D - o], [P - o, G + o], [L + o + 2 * d, G + o]);
+      }
+      return p;
+    };
+    var c = L + 2 * m * d, dol = D - 2 * m * d, srodek = (G + 2 * m * d + dol) / 2;
+    return zaokraglona(tor(d).concat([[c + d, srodek], [c + 2 * d, srodek], [c + 2 * d, dol], [c, dol]], tor(0).reverse()), d * .4);
+  }
+  return { slimak: slimak, slimakPion: slimakPion };
 })();
 (function(){
   Array.prototype.forEach.call(document.querySelectorAll(".g-koniec"), function(blok){
@@ -783,12 +798,10 @@ window.PIQ = (function(){
       var w = blok.clientWidth, h = blok.clientHeight, pion = h > w;
       if(!w || !h || bylo === w + "x" + h) return;
       bylo = w + "x" + h;
-      /* ślimak liczy się z krótszego boku; w wysokim bloku (telefon) zamieniamy osie */
-      var d = window.PIQ.slimak(0, 0, pion ? h : w, pion ? w : h, w < 600 ? 22 : 34, 40).rura;
-      if(pion) d = d.replace(/(-?[\d.]+),(-?[\d.]+)/g, "$2,$1");
+      var d = pion ? window.PIQ.slimakPion(0, 0, w, h, 26, 40) : window.PIQ.slimak(0, 0, w, h, 34, 40).rura;
       svg.setAttribute("viewBox", "0 0 " + w + " " + h);
       sciezka.setAttribute("d", d);
-      sciezka.style.strokeWidth = w < 600 ? 7 : 12;
+      sciezka.style.strokeWidth = pion ? 8 : 12;
     }
     rysuj();
     if("ResizeObserver" in window) new ResizeObserver(rysuj).observe(blok);
@@ -818,5 +831,16 @@ window.PIQ = (function(){
       if(widac && !recznie) graj(); else if(!widac) film.pause();
     }, { threshold:.35 }).observe(film);
     opisz();
+  });
+})();
+
+/* Krótki film w karcie poradnika: sam obraz, gra tylko na ekranie. */
+(function(){
+  if(!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  Array.prototype.forEach.call(document.querySelectorAll(".karta-film"), function(f){
+    new IntersectionObserver(function(w){
+      if(!w[w.length - 1].isIntersecting){ f.pause(); return; }
+      var p = f.play(); if(p && p.catch) p.catch(function(){});
+    }, { threshold:.4 }).observe(f);
   });
 })();
