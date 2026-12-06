@@ -760,7 +760,7 @@ window.PIQ = (function(){
     };
     var kol = L + (2 * m + 1) * d, rzad = G + (2 * m + 1) * d, srodek = (kol + P - 2 * m * d) / 2;
     var zasilanie = tor(d, m).concat([[kol, rzad - 2 * d], [kol, rzad], [srodek, rzad]]);
-    var powrot = tor(0, m + 1).concat([[srodek, rzad - d]]);
+    var powrot = tor(0, m + 1).concat([[srodek, rzad - d]]), zewn = powrot.slice();
     var g = function(x, gora){
       var y = start + wejscie * .45, s = Math.min(d * .42, 9), z = gora ? -1 : 1;
       return "M" + [x - s, y - z * s * 1.3] + "L" + [x + s, y - z * s * 1.3] + "L" + [x, y + z * s * 1.5] + "Z";
@@ -769,7 +769,7 @@ window.PIQ = (function(){
       rura: zaokraglona(zasilanie.concat(powrot.reverse()), d * .4),
       sciany: "M" + [L + 1.9 * d, Y] + "H" + (X + szer) + "V" + (Y + wys) + "H" + X + "V" + Y + "H" + (L - .9 * d),
       strzalki: g(L + d, false) + g(L, true),
-      x: L, d: d
+      x: L, d: d, zewn: zewn, wewn: zasilanie /* punkty obu torów, dla petla.js */
     };
   }
 
@@ -788,7 +788,7 @@ window.PIQ = (function(){
     var c = L + 2 * m * d, dol = D - 2 * m * d, srodek = (G + 2 * m * d + dol) / 2;
     return zaokraglona(tor(d).concat([[c + d, srodek], [c + 2 * d, srodek], [c + 2 * d, dol], [c, dol]], tor(0).reverse()), d * .4);
   }
-  return { slimak: slimak, slimakPion: slimakPion };
+  return { slimak: slimak, slimakPion: slimakPion, zaokraglona: zaokraglona };
 })();
 (function(){
   Array.prototype.forEach.call(document.querySelectorAll(".g-koniec"), function(blok){

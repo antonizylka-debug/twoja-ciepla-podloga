@@ -247,3 +247,5 @@
   .g-koniec{ padding:60px 22px; }
   .g-koniec .btn{ width:100%; justify-content:center; }
 }
+
+.proces-os .step p a{ color:#fff; font-weight:700; text-decoration:underline; text-underline-offset:4px; }
