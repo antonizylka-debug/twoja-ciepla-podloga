@@ -1714,3 +1714,13 @@ body:has(.hero-home) .topbar .container > :first-child{ visibility:hidden; } /* 
 .wpis-obraz img{ display:block; width:100%; height:auto; border-radius:12px; }
 .wpis-obraz figcaption{ margin-top:8px; font-size:.9rem; color:var(--ink-faint); }
 @media (max-width:760px){ .wpis-obraz{ margin-bottom:32px; } }
+
+/* usługi: tradycyjna podłogówka na całą szerokość, zdjęcie obok tekstu */
+@media (min-width:761px){
+  .uslugi-lista li.ul-szeroka:nth-child(n){ grid-column:1 / -1; }
+  .uslugi-lista li.ul-szeroka:nth-child(n) a{ grid-template-columns:minmax(0,1fr) minmax(0,1fr); grid-template-rows:1fr auto auto 1fr; column-gap:40px; }
+  .uslugi-lista li.ul-szeroka img{ grid-column:1; grid-row:1 / -1; margin:0; }
+  .uslugi-lista li.ul-szeroka:nth-child(n) .ul-nazwa{ grid-column:2; grid-row:2; padding-right:40px; }
+  .uslugi-lista li.ul-szeroka:nth-child(n) .ul-opis{ grid-column:2; grid-row:3; }
+  .uslugi-lista li.ul-szeroka:nth-child(n) .ul-strzalka{ grid-column:2; grid-row:2; justify-self:end; }
+}
