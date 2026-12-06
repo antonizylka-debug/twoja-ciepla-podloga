@@ -8,7 +8,7 @@
 .naglowek h2{ max-width:20ch; }
 
 /* 1. obietnica z filmem */
-#czym-jest{ padding:92px 0 0; }
+#czym-jest{ padding:92px 0 140px; } /* ramka z filmem wystaje 36 px pod blok */
 .g-obietnica{ display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:72px; align-items:center; padding:0 88px 0 64px; }
 .g-obietnica-tekst{ padding:64px 0; }
 .g-obietnica h2{ font-size:clamp(2.2rem, 4vw, 3.4rem); line-height:1.07; letter-spacing:-.035em; margin:0 0 20px; }
@@ -19,7 +19,7 @@
 .g-trzy span{ font-size:.96rem; line-height:1.5; }
 
 /* 2. przekrój z przełącznikiem */
-#porownanie{ padding-top:148px; }
+#porownanie{ padding-top:112px; }
 .g-por{ display:grid; grid-template-columns:minmax(0,1.62fr) minmax(0,1fr); border-radius:32px; background:var(--accent-tint); overflow:hidden; }
 .g-por-lewa{ padding:40px 8px 0 44px; display:flex; flex-direction:column; justify-content:space-between; gap:20px; }
 .g-przelacznik{ position:relative; display:inline-grid; grid-template-columns:1fr 1fr; align-self:flex-start; padding:5px; border-radius:999px; background:#fff; }
@@ -204,11 +204,11 @@
   .naglowek{ margin-bottom:30px; }
   .naglowek h2, .g-wiedza h2{ font-size:2.1rem; line-height:1.1; }
   .g-blok, .g-por, .g-kalk{ border-radius:26px; }
-  #czym-jest{ padding-top:36px; }
+  #czym-jest{ padding:36px 0 100px; }
   .g-obietnica{ grid-template-columns:minmax(0,1fr); gap:0; padding:0 24px; }
   .g-obietnica-tekst{ padding:40px 0 32px; }
   .g-telefon{ width:min(250px, 78%); margin:0 auto -36px; }
-  #porownanie{ padding-top:104px; }
+  #porownanie{ padding-top:64px; }
   .g-por-lewa{ padding:18px 18px 0; gap:8px; }
   .g-przelacznik{ display:grid; align-self:stretch; }
   .g-przelacznik button{ padding:0 8px; }
