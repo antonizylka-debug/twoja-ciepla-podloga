@@ -1673,3 +1673,18 @@ body:has(.hero-home) .topbar .container > :first-child{ visibility:hidden; } /* 
   .step-num, .section-dark .step-num{ position:static; width:auto; height:auto; margin-bottom:6px; background:none; color:var(--accent); }
   .step h3{ padding-top:0; }
 }
+
+/* pierwszy ekran: rura układa się w rowku wokół zdjęcia (zamiast kratki w tle) */
+.hero.hero-home{ overflow:hidden; }
+.hero.hero-home::after{ content:none; }
+.hero-foto-karta img{ position:relative; display:block; }
+.hero-rura{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; pointer-events:none; }
+.hero-rura path{ stroke-linejoin:round; }
+.hero-rura .rowek{ stroke:#CDD5E1; stroke-width:20; }
+.hero-rura .rura{ stroke:#35A936; stroke-width:13; }
+.hero-rura .rura-blask{ stroke:#7FD67C; stroke-width:3; }
+.hero-rura .rura, .hero-rura .rura-blask{ stroke-dasharray:1 1; animation:uklada 4.5s cubic-bezier(.45,.05,.35,1) .7s both; }
+@keyframes uklada{ from{ stroke-dashoffset:1; } to{ stroke-dashoffset:0; } }
+@media (max-width:1279px){ .hero-foto-karta{ margin-right:20px; } }
+@media (max-width:980px){ .hero-foto-karta{ margin:44px 48px 36px; } }
+@media (max-width:760px){ .hero-foto-karta{ margin:16px 12px 18px; } }
