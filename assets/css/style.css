@@ -1699,3 +1699,12 @@ body:has(.hero-home) .topbar .container > :first-child{ visibility:hidden; } /* 
 .przejscie .rura, .przejscie .rura-blask{ stroke-dasharray:1 1; stroke-dashoffset:calc(1 - var(--postep, 1)); }
 .przejscie + .section{ padding-top:64px; }
 @media (max-width:760px){ .przejscie + .section{ padding-top:40px; } }
+
+/* nagłówek sekcji z obrazem obok (porównanie, wycena) */
+.naglowek-z-obrazem{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:center; }
+.naglowek-obraz{ margin:0; }
+.naglowek-obraz img{ display:block; width:100%; height:auto; border-radius:12px; }
+#porownanie .naglowek-obraz img{ border-radius:0; }
+.naglowek-obraz figcaption{ margin-top:8px; font-size:.86rem; color:var(--ink-faint); text-align:right; }
+#analiza .naglowek-z-obrazem, #analiza .naglowek-z-obrazem :is(h2, .lede){ margin-left:0; text-align:left; }
+@media (max-width:760px){ .naglowek-z-obrazem{ grid-template-columns:minmax(0,1fr); gap:24px; } }
