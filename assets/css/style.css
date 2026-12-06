@@ -1600,7 +1600,7 @@ body:has(.hero-home) .topbar .container > :first-child{ visibility:hidden; } /* 
 
 /* pierwszy ekran */
 .btn-primary{ box-shadow:none; }
-.btn, .pasek-mobilny a, .nav-toggle{ border-radius:10px; }
+.btn, .pasek-mobilny a, .nav-toggle{ border-radius:999px; }
 .hero:not(.hero-foto) .eyebrow{ display:block; padding:0; border-radius:0; background:none; font-size:1rem; }
 .hero:not(.hero-foto) .eyebrow::before{ content:none; }
 .hero-foto-karta img{ border-radius:12px; box-shadow:none; }
@@ -1636,7 +1636,7 @@ body:has(.hero-home) .topbar .container > :first-child{ visibility:hidden; } /* 
 .przekroj-frezowanie{ box-shadow:0 0 0 1px var(--accent); }
 .sprawdzamy, .przekroj, .porownanie-wrap, .price-card, .wiedza-karta, .ank, .quote-card, .compendium-banner, .cta-block,
 .kontakt-pas .kontakt-blok, .kontakt-blok.kontakt-side, .porown-kol, .konf-wynik, .narz-spis a, .intro-box, .ank-awaryjny, .info-note,
-.card, .grid-3 > .card, .grid-3 > .card + .card, .poradnik-lista .card, .card[style*="padding:0"]{ border-radius:14px; }
+.card, .grid-3 > .card, .grid-3 > .card + .card, .poradnik-lista .card, .card[style*="padding:0"]{ border-radius:22px; }
 .remont-nawiazanie, .proces-nota, .section-dark .proces-nota{ border-radius:12px; }
 .intro-foto img, .onas-foto img, .galeria-zdjec img, .film video, .manifold-photo img, .kb-section img{ border-radius:12px; }
 .card-icon{ display:none; }

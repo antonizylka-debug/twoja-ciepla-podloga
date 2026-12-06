@@ -1,0 +1,270 @@
+/* ==========================================================================
+   STRONA GŁÓWNA (v8, 06.12.2026). Układ wzorowany na peakcheckout.com: krótko,
+   jeden mocny obraz na sekcję, pełne niebieskie bloki. Ładowana tylko na index.
+   Zdjęcia zawsze w całości, bez kadrowania. Skrypt: assets/js/glowna.js
+   ========================================================================== */
+.g-blok{ border-radius:32px; background:var(--accent); color:#fff; }
+.g-blok :is(h2, h3, p){ color:#fff; }
+.g-blok .zazn{ color:#fff; }
+.g-blok .zazn::before{ background:rgba(255,255,255,.2); }
+.section{ padding:112px 0; }
+.naglowek{ margin-bottom:52px; }
+.naglowek h2{ max-width:20ch; }
+
+/* 1. obietnica z filmem */
+#czym-jest{ padding:92px 0 0; }
+.g-obietnica{ display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:72px; align-items:center; padding:0 88px 0 64px; }
+.g-obietnica-tekst{ padding:64px 0; }
+.g-obietnica h2{ font-size:clamp(2.2rem, 4vw, 3.4rem); line-height:1.07; letter-spacing:-.035em; margin:0 0 20px; }
+.g-obietnica-tekst > p{ max-width:52ch; margin:0; font-size:1.12rem; line-height:1.6; }
+.g-trzy{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:28px; margin:44px 0 0; padding:0; list-style:none; }
+.g-trzy li{ padding-top:18px; border-top:1px solid rgba(255,255,255,.4); }
+.g-trzy b{ display:block; margin-bottom:6px; font-size:1.08rem; letter-spacing:-.01em; }
+.g-trzy span{ font-size:.96rem; line-height:1.5; }
+.g-telefon{ position:relative; margin:-36px 0; padding:9px; border-radius:40px; background:#0B1120; box-shadow:0 40px 70px -30px rgba(4,18,70,.75); }
+.g-telefon video{ display:block; width:100%; height:auto; border-radius:31px; }
+.g-telefon button{ position:absolute; right:24px; bottom:24px; display:grid; place-items:center; width:46px; height:46px; padding:0; border:0; border-radius:50%; background:#fff; color:var(--accent-dark); cursor:pointer; }
+.g-telefon button svg{ width:20px; height:20px; }
+.g-telefon button .pauza, .g-telefon button.gra .start{ display:none; }
+.g-telefon button.gra .pauza{ display:block; }
+
+/* 2. przekrój z przełącznikiem */
+#porownanie{ padding-top:148px; }
+.g-por{ display:grid; grid-template-columns:minmax(0,1.62fr) minmax(0,1fr); border-radius:32px; background:var(--accent-tint); overflow:hidden; }
+.g-por-lewa{ padding:40px 8px 0 44px; display:flex; flex-direction:column; justify-content:space-between; gap:20px; }
+.g-przelacznik{ position:relative; display:inline-grid; grid-template-columns:1fr 1fr; align-self:flex-start; padding:5px; border-radius:999px; background:#fff; }
+.g-przelacznik::before{ content:""; position:absolute; top:5px; bottom:5px; left:5px; width:calc(50% - 5px); border-radius:999px; background:var(--accent); transition:transform .45s var(--ease); }
+.g-por[data-typ="trad"] .g-przelacznik::before{ transform:translateX(100%); }
+.g-przelacznik button{ position:relative; min-height:46px; padding:0 26px; border:0; background:none; font:700 1rem var(--ff-head); color:var(--ink-soft); cursor:pointer; transition:color .3s; }
+.g-przelacznik button[aria-pressed="true"]{ color:#fff; }
+.g-przekroj{ overflow:hidden; }
+.g-przekroj svg{ display:block; width:100%; height:auto; }
+.g-przekroj text{ font:600 18px var(--ff-head); fill:#0E1423; }
+.g-przekroj text.moc{ font-weight:800; fill:#08339A; }
+.g-przekroj .r{ transition:transform .9s cubic-bezier(.6,0,.2,1), opacity .5s; }
+.g-przekroj .jastrych{ transform-origin:0 285px; }
+.g-por[data-typ="trad"] .jastrych{ transform:scaleY(2.5); }
+.g-por[data-typ="trad"] .plytki{ transform:translateY(-82px); }
+.g-por[data-typ="trad"] .rury{ transform:translateY(32px); }
+.g-por[data-typ="frez"] .tylko-trad, .g-por[data-typ="trad"] .tylko-frez{ opacity:0; }
+.g-warstwy{ display:none; }
+.g-por-prawa{ margin:14px; padding:22px 32px; border-radius:22px; background:#fff; }
+.g-fakty{ margin:0; }
+.g-fakty div{ min-height:116px; padding:17px 0; border-bottom:1px solid var(--line); }
+.g-fakty div:last-child{ border:0; padding-bottom:0; }
+.g-fakty dt{ margin-bottom:3px; font-size:.95rem; font-weight:400; color:var(--ink-faint); }
+.g-fakty dd{ margin:0; font-size:1.25rem; font-weight:800; line-height:1.3; letter-spacing:-.02em; }
+.g-por[data-typ="frez"] dd.t, .g-por[data-typ="trad"] dd.f{ display:none; }
+.g-por dd.f{ color:var(--accent-dark); }
+.g-wiecej{ margin-top:22px; }
+.g-wiecej > summary{ display:inline-flex; align-items:center; gap:10px; min-height:44px; font-weight:700; color:var(--accent-dark); cursor:pointer; list-style:none; }
+.g-wiecej > summary::-webkit-details-marker{ display:none; }
+.g-wiecej > summary::after{ content:"+"; font-size:1.4rem; line-height:1; }
+.g-wiecej[open] > summary::after{ content:"–"; }
+.g-wiecej .porownanie-wrap{ margin-top:14px; }
+
+/* 3. warunki */
+.g-warunki{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 48px; margin:0; padding:0; list-style:none; }
+.g-warunki li{ padding:26px 0 30px; border-top:1px solid var(--line-strong); }
+.g-warunki b{ display:block; margin-bottom:8px; font-size:1.8rem; font-weight:800; line-height:1.1; letter-spacing:-.035em; }
+.g-warunki span{ color:var(--ink-soft); }
+.g-pod{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 40px; margin:18px 0 0; }
+.g-pod p{ margin:0; max-width:74ch; }
+.g-pod a{ font-weight:700; }
+
+/* 4. usługi: mozaika */
+.g-mozaika{ display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:18px; margin:0; padding:0; list-style:none; }
+.g-mozaika li{ grid-column:span 2; display:flex; }
+.g-mozaika .s3{ grid-column:span 3; }
+.g-mozaika .s4{ grid-column:span 4; }
+.g-mozaika a{ position:relative; display:flex; flex-direction:column; width:100%; padding:30px 30px 72px; border-radius:26px; overflow:hidden; background:var(--accent-tint); color:var(--ink); text-decoration:none; transition:transform .35s var(--ease), background-color .25s; }
+.g-mozaika a:hover{ transform:translateY(-5px); background:#DDE8FF; }
+.g-mozaika a::after{ content:"→"; position:absolute; left:30px; bottom:24px; font-size:1.35rem; font-weight:700; line-height:1; color:var(--accent); transition:transform .3s var(--ease); }
+.g-mozaika a:hover::after{ transform:translateX(8px); }
+.g-mozaika b{ display:block; margin-bottom:8px; font-size:1.32rem; font-weight:800; line-height:1.2; letter-spacing:-.025em; }
+.g-mozaika span{ line-height:1.55; color:var(--ink-soft); }
+.g-mozaika img{ display:block; width:100%; height:auto; }
+.g-mozaika .foto a{ padding:0 0 66px; }
+.g-mozaika .foto :is(b, span){ padding:0 30px; }
+.g-mozaika .foto b{ margin-top:26px; font-size:1.65rem; }
+.g-mozaika .bok a{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:24px; align-items:center; padding:22px 22px 22px 30px; }
+.g-mozaika .bok img{ border-radius:16px; }
+.g-mozaika .bok b{ font-size:1.65rem; }
+.g-mozaika .bok div{ align-self:start; padding:8px 0 44px; }
+.g-mozaika .niebieski a{ background:var(--accent); }
+.g-mozaika .niebieski a:hover{ background:var(--accent-dark); }
+.g-mozaika .noc a{ background:#0B1430; }
+.g-mozaika .noc a:hover{ background:#14214A; }
+.g-mozaika :is(.niebieski, .noc) :is(b, span), .g-mozaika :is(.niebieski, .noc) a::after{ color:#fff; }
+.g-mozaika .niebieski b{ font-size:1.65rem; }
+
+/* 5. jak pracujemy: obraz zmienia się z krokiem */
+.przejscie-w-ciemne{ background:#fff; }
+#proces .krok-foto{ display:none; }
+.g-scena{ position:sticky; top:calc(50vh - 220px); display:grid; }
+.g-scena figure{ grid-area:1 / 1; margin:0; opacity:0; transform:translateY(26px) scale(.98); transition:opacity .5s, transform .7s var(--ease); }
+.g-scena figure.widac{ opacity:1; transform:none; }
+.g-scena :is(img, svg){ display:block; width:100%; height:auto; border-radius:24px; }
+.g-scena figcaption{ margin-top:12px; font-size:.95rem; color:#B9C4DC; }
+.g-projekt{ background:var(--accent); }
+.g-projekt .s{ stroke:#fff; stroke-width:9; stroke-linecap:round; fill:none; }
+.g-projekt .p{ stroke:#8BEA86; stroke-width:5; fill:none; stroke-linejoin:round; }
+.g-projekt .k{ stroke:rgba(255,255,255,.12); }
+@media (min-width:981px){
+  #proces .step{ min-height:min(44vh, 400px); }
+  #proces .step:last-child{ min-height:260px; }
+  #proces .step h3{ font-size:2rem; padding-top:3px; }
+  #proces .step p{ font-size:1.12rem; }
+}
+
+/* 6. cennik: kalkulator */
+#cennik{ background:var(--bg-alt); }
+#cennik .naglowek h2{ max-width:22ch; }
+.g-kalk{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); border-radius:32px; background:#fff; overflow:hidden; box-shadow:0 0 0 1px var(--line), 0 40px 80px -50px rgba(11,40,120,.4); }
+.g-kalk-l{ padding:48px; }
+.g-kalk label{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; font-weight:700; }
+.g-kalk output{ font-size:1.7rem; font-weight:800; letter-spacing:-.03em; white-space:nowrap; }
+.g-kalk input[type="range"]{ -webkit-appearance:none; appearance:none; display:block; width:100%; height:44px; margin:8px 0 26px; padding:0; border:0; background:none; cursor:pointer; }
+.g-kalk input::-webkit-slider-runnable-track{ height:12px; border-radius:6px; background:linear-gradient(90deg, #35A936 calc(var(--ile, .33) * 100%), #DCE3EF 0); }
+.g-kalk input::-moz-range-track{ height:12px; border-radius:6px; background:#DCE3EF; }
+.g-kalk input::-moz-range-progress{ height:12px; border-radius:6px; background:#35A936; }
+.g-kalk input::-webkit-slider-thumb{ -webkit-appearance:none; box-sizing:border-box; width:34px; height:34px; margin-top:-11px; border:8px solid var(--accent); border-radius:50%; background:#fff; box-shadow:0 6px 16px -4px rgba(13,90,249,.6); }
+.g-kalk input::-moz-range-thumb{ box-sizing:border-box; width:34px; height:34px; border:8px solid var(--accent); border-radius:50%; background:#fff; }
+.g-kalk input:focus-visible{ outline:3px solid var(--accent-soft); outline-offset:2px; border-radius:12px; }
+.g-cena{ display:flex; align-items:center; min-height:clamp(3.4rem, 6.4vw, 5.6rem); margin:0; font-size:clamp(3.4rem, 6.4vw, 5.6rem); font-weight:800; line-height:1; letter-spacing:-.055em; color:var(--accent); font-variant-numeric:tabular-nums; }
+.g-cena.slownie{ font-size:clamp(1.8rem, 3.1vw, 2.6rem); letter-spacing:-.035em; }
+.g-rachunek{ min-height:3.2em; margin:12px 0 0; color:var(--ink-soft); }
+.g-czas{ display:flex; justify-content:space-between; gap:20px; margin:6px 0 28px; padding:16px 0; border-block:1px solid var(--line); }
+.g-czas b{ text-align:right; }
+.g-kalk .btn{ width:100%; justify-content:center; }
+.g-kalk-r{ display:flex; flex-direction:column; justify-content:center; margin:0; padding:24px; background:linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px) 0 0 / 30px 30px, linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px) 0 0 / 30px 30px, var(--accent); }
+.g-plan{ display:block; width:100%; height:auto; }
+.g-plan .sciany{ fill:none; stroke:#fff; stroke-width:6; stroke-linecap:round; }
+.g-plan .strzalki{ fill:#fff; }
+.g-plan .petla{ fill:none; stroke-linejoin:round; }
+.g-plan .petla.row{ stroke:rgba(4,24,92,.5); stroke-width:8; }
+.g-plan .petla.rur{ stroke:#8BEA86; stroke-width:4.5; stroke-dasharray:1 1; stroke-dashoffset:0; transition:stroke-dashoffset 2.6s cubic-bezier(.5,0,.2,1); }
+.g-plan.czeka .petla.rur{ stroke-dashoffset:1; transition:none; }
+.g-kalk-r figcaption{ margin-top:8px; text-align:center; font-size:.9rem; color:#fff; }
+.g-stawka{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 48px; margin:40px 0 0; padding:0; list-style:none; }
+.g-stawka li{ padding-top:18px; border-top:1px solid var(--line-strong); color:var(--ink-soft); }
+.g-stawka b{ display:block; margin-bottom:4px; color:var(--ink); }
+
+/* 7. realizacje: taśma na całą szerokość */
+#realizacje{ background:var(--bg-alt); overflow:hidden; }
+#realizacje .naglowek{ display:flex; justify-content:space-between; align-items:flex-end; gap:32px; margin-bottom:36px; }
+.g-strzalki{ display:flex; gap:10px; }
+.g-strzalka, .slider-strzalka{ display:grid; place-items:center; width:54px; height:54px; padding:0; border:0; border-radius:50%; background:var(--accent); color:#fff; cursor:pointer; transition:background-color .2s, opacity .2s; }
+.g-strzalka svg{ width:22px; height:22px; }
+.g-strzalka:hover:not(:disabled), .slider-strzalka:hover:not(:disabled){ background:var(--ink); color:#fff; }
+.g-strzalka:disabled, .slider-strzalka:disabled{ opacity:.25; cursor:default; }
+.g-tasma{ --brzeg:max(24px, calc((100vw - var(--container)) / 2 + 24px)); display:flex; gap:20px; padding:0 var(--brzeg); scroll-padding-left:var(--brzeg); overflow-x:auto; scroll-snap-type:x proximity; overscroll-behavior-x:contain; scrollbar-width:none; }
+.g-tasma::-webkit-scrollbar{ display:none; }
+.g-tasma figure{ flex:none; width:min-content; margin:0; scroll-snap-align:start; }
+.g-tasma img{ display:block; width:auto; max-width:none; height:clamp(340px, 58vh, 500px); border-radius:24px; }
+.g-tasma figcaption{ margin-top:12px; line-height:1.45; color:var(--ink-soft); }
+.g-tasma + .container{ margin-top:72px; }
+/* filmy w swoich proporcjach, bez czarnych pasów */
+#realizacje .slider-okno{ grid-auto-columns:max-content; scroll-snap-type:x proximity; }
+#realizacje .film{ width:min-content; }
+#realizacje .film video{ width:auto; max-width:none; height:clamp(400px, 62vh, 540px); border-radius:24px; }
+#realizacje .slider-licznik{ display:none; }
+
+/* 8. o firmie */
+#dlaczego-my .onas-foto{ margin-left:0; }
+#dlaczego-my .onas-foto img{ border-radius:28px; }
+
+/* 9. wiedza */
+#wiedza{ padding:0 0 112px; }
+.g-wiedza{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:56px; align-items:center; padding:56px; background:var(--accent-mocny); }
+.g-wiedza h2{ margin:0 0 16px; }
+.g-wiedza p{ margin:0; }
+.g-wiedza-linki{ display:grid; gap:12px; }
+.g-wiedza-linki a{ display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 20px; align-items:center; padding:20px 26px; border-radius:20px; background:rgba(255,255,255,.12); color:#fff; text-decoration:none; transition:background-color .2s; }
+.g-wiedza-linki a:hover{ background:rgba(255,255,255,.22); }
+.g-wiedza-linki b{ font-size:1.18rem; }
+.g-wiedza-linki span{ grid-row:2; font-size:.96rem; }
+.g-wiedza-linki i{ grid-row:1 / 3; grid-column:2; font-style:normal; font-size:1.4rem; }
+
+/* 10. pytania */
+#faq{ padding-top:0; }
+#faq .faq-list{ display:grid; gap:10px; border:0; }
+#faq .faq-item, #faq .faq-item:not([open]), #faq .faq-item[open]{ border:0; border-radius:22px; background:var(--accent-tint); }
+#faq .faq-q{ padding:22px 28px; }
+#faq .faq-a{ padding:0 28px 24px; }
+
+/* 11. zakończenie */
+#kontakt{ padding:0 0 88px; }
+.g-koniec{ position:relative; overflow:hidden; padding:96px 32px 84px; text-align:center; isolation:isolate; }
+.g-koniec h2{ max-width:14ch; margin:0 auto 18px; font-size:clamp(2.5rem, 5vw, 4.2rem); line-height:1.04; letter-spacing:-.04em; }
+.g-koniec p{ max-width:54ch; margin:0 auto; font-size:1.1rem; }
+.g-koniec-akcje{ display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:34px 0 30px; }
+.g-koniec .btn-tel{ border-color:rgba(255,255,255,.5); background:var(--accent); color:#fff; }
+.g-koniec .btn-tel:hover{ background:#fff; color:var(--accent-dark); }
+.g-koniec .male{ font-size:.96rem; }
+.g-koniec .male a{ color:#fff; }
+.g-koniec svg{ position:absolute; z-index:-1; inset:0; width:100%; height:100%; opacity:.35; }
+.g-koniec svg path{ fill:none; stroke:#0A47C2; stroke-width:12; }
+
+@media (max-width:980px){
+  .section{ padding:84px 0; }
+  .g-obietnica{ grid-template-columns:minmax(0,1fr) 230px; gap:36px; padding:0 36px; }
+  .g-trzy{ grid-template-columns:1fr; gap:16px; margin-top:28px; }
+  .g-por, .g-kalk, .g-wiedza{ grid-template-columns:minmax(0,1fr); }
+  .g-por-lewa{ padding:28px 12px 0 28px; }
+  .g-fakty div{ min-height:0; }
+  .g-warunki{ grid-template-columns:1fr 1fr; }
+  .g-mozaika li{ grid-column:span 3; }
+  .g-mozaika :is(.s4, .niebieski){ grid-column:span 6; }
+  .g-scena{ display:none; }
+  #proces .krok-foto{ display:block; width:100%; height:auto; margin-top:20px; border-radius:18px; }
+  #wiedza{ padding-bottom:84px; }
+}
+@media (max-width:760px){
+  .section{ padding:64px 0; }
+  .naglowek{ margin-bottom:30px; }
+  .naglowek h2, .g-wiedza h2{ font-size:2.1rem; line-height:1.1; }
+  .g-blok, .g-por, .g-kalk{ border-radius:26px; }
+  #czym-jest{ padding-top:36px; }
+  .g-obietnica{ grid-template-columns:minmax(0,1fr); gap:0; padding:0 24px; }
+  .g-obietnica-tekst{ padding:40px 0 32px; }
+  .g-telefon{ width:min(250px, 78%); margin:0 auto -36px; }
+  #porownanie{ padding-top:104px; }
+  .g-por-lewa{ padding:18px 18px 0; gap:8px; }
+  .g-przelacznik{ display:grid; align-self:stretch; }
+  .g-przelacznik button{ padding:0 8px; }
+  .g-przekroj svg{ width:165%; }
+  .g-przekroj .opisy{ display:none; }
+  .g-przekroj text{ font-size:21px; }
+  .g-warstwy{ display:block; min-height:4.6em; margin:10px 0 0; font-size:.94rem; line-height:1.5; color:var(--ink-soft); }
+  .g-por[data-typ="frez"] .g-warstwy .t, .g-por[data-typ="trad"] .g-warstwy .f{ display:none; }
+  .g-por-prawa{ margin:10px; padding:12px 22px 22px; }
+  .g-fakty div{ min-height:5.6em; padding:13px 0; }
+  .g-fakty dd{ font-size:1.1rem; }
+  .g-warunki, .g-stawka{ grid-template-columns:1fr; }
+  .g-warunki li{ padding:18px 0 20px; }
+  .g-warunki b{ font-size:1.5rem; }
+  .g-stawka li{ padding:14px 0; }
+  .g-mozaika{ gap:12px; }
+  .g-mozaika :is(li, .s3, .s4), .g-mozaika li{ grid-column:span 6; }
+  .g-mozaika a{ padding:24px 24px 60px; border-radius:22px; }
+  .g-mozaika a::after{ left:24px; bottom:20px; }
+  .g-mozaika .foto a{ padding-bottom:58px; }
+  .g-mozaika .foto :is(b, span){ padding:0 24px; }
+  .g-mozaika .bok a{ grid-template-columns:minmax(0,1fr); gap:18px; padding:0 0 58px; }
+  .g-mozaika .bok img{ order:-1; border-radius:0; }
+  .g-mozaika .bok div{ padding:4px 24px 0; }
+  .g-kalk-l{ padding:28px 22px; }
+  .g-kalk-r{ order:-1; padding:14px; }
+  #realizacje .naglowek{ display:block; }
+  #realizacje .g-strzalki{ margin-top:20px; }
+  .g-tasma{ gap:12px; }
+  .g-tasma img{ height:380px; border-radius:18px; }
+  .g-tasma + .container{ margin-top:48px; }
+  #wiedza{ padding-bottom:64px; }
+  .g-wiedza{ gap:28px; padding:36px 20px 20px; }
+  #faq .faq-q{ padding:18px 20px; }
+  #faq .faq-a{ padding:0 20px 20px; }
+  .g-koniec{ padding:60px 22px; }
+  .g-koniec .btn{ width:100%; justify-content:center; }
+}
