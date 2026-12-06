@@ -1,29 +1,31 @@
 /* ==========================================================================
    Podłogówka IQ: wygląd strony (baza v3, wygląd v4 z 06.12.2026 na końcu pliku)
    Układ redakcyjny: siatka, cienkie linie, duża typografia, mało ozdobników.
-   Grafit i czerwień z logo, Barlow 800 w nagłówkach, Source Sans 3 w tekście.
+   Kolory: niebieska paleta w :root. Czcionka: Plus Jakarta Sans.
    Sygnatura marki: czerwony pas z telefonem (jak na drukach) i rysunek
    przekroju podłogi. Zdjęcia zawsze w naturalnych proporcjach.
    ========================================================================== */
 
 :root{
   --bg:            #ffffff;
-  --bg-alt:        #FEF5F5;
+  --bg-alt:        #F5F8FF;
   --surface:       #ffffff;
-  --dark:          #1B222B;
-  --dark-2:        #12171D;
+  --dark:          #0E1423;
+  --dark-2:        #0B101C;
   --dark-soft:     #252E39;
-  --ink:           #161B21;
-  --ink-soft:      #4E5864;
-  --ink-faint:     #737C87;
-  --line:          #DDE1E6;
-  --line-strong:   #BFC6CE;
+  --ink:           #0E1423;
+  --ink-soft:      #4B5563;
+  --ink-faint:     #616B7A;
+  --line:          #E4E8EF;
+  --line-strong:   #D4DAE5;
   --line-dark:     rgba(255,255,255,.14);
-  --accent:        #D42A2F;
-  --accent-dark:   #B21F24;
-  --accent-light:  #FF5A5F;
-  --accent-soft:   #F2C4C6;
-  --accent-tint:   #FDEEEE;
+  --accent:        #0D5AF9;
+  --accent-dark:   #0A47C2;
+  --accent-deep:   #08339A;
+  --accent-mocny:  #0B3FD6;
+  --accent-light:  #8FB4FF;
+  --accent-soft:   #B9CFFF;
+  --accent-tint:   #EAF1FF;
   --on-dark:       #F2F4F6;
   --on-dark-soft:  #AEB7C2;
   --shadow-sm:     0 1px 2px rgba(20,26,33,.06);
@@ -1131,13 +1133,12 @@ main:focus{ outline:none; }
 /* ==========================================================================
    WERSJA 4 (06.12.2026): jasno i miękko. Wzór nastroju podany przez Antoniego.
    Duże zaokrąglenia, przyciski-pigułki, kolorowe słowa w nagłówkach,
-   kafle usług, czerwone panele. Ten blok ma ostatnie słowo nad układem v3 wyżej.
+   kafle usług, kolorowe panele. Ten blok ma ostatnie słowo nad układem v3 wyżej.
    ========================================================================== */
 
 :root{
-  --poswiata:0 18px 40px -26px rgba(174,28,34,.34);
-  --poswiata-duza:0 34px 80px -34px rgba(174,28,34,.42);
-  --linia-ukos:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100 100 34' fill='none' stroke='%23D42A2F' stroke-opacity='.2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --poswiata:0 1px 2px rgba(11,17,32,.04), 0 12px 30px -22px rgba(11,17,32,.2);
+  --poswiata-duza:0 2px 4px rgba(11,17,32,.04), 0 24px 60px -34px rgba(11,17,32,.22);
 }
 h1{ font-size:clamp(2.2rem, 4.3vw, 3.6rem); line-height:1.08; letter-spacing:-.035em; }
 h2{ font-size:clamp(1.8rem, 3vw, 2.6rem); line-height:1.12; letter-spacing:-.03em; }
@@ -1151,7 +1152,7 @@ h3{ line-height:1.25; letter-spacing:-.02em; }
 /* przyciski */
 .btn{ border-radius:999px; font-size:1rem; padding:15px 28px; border-width:1px; transition:background-color .18s ease, border-color .18s ease, color .18s ease, box-shadow .18s ease; }
 .btn-sm{ padding:11px 20px; font-size:.94rem; }
-.btn-primary{ box-shadow:0 10px 22px -10px rgba(212,42,47,.6); }
+.btn-primary{ box-shadow:0 10px 22px -10px rgba(13,90,249,.6); }
 .btn-ghost{ background:#fff; border-color:var(--line-strong); }
 
 /* góra strony */
@@ -1168,7 +1169,6 @@ h3{ line-height:1.25; letter-spacing:-.02em; }
 /* baner: jasny na każdej stronie (automatyka zostaje ciemna, bo ma zdjęcie w tle) */
 .hero:not(.hero-foto){
   color:var(--ink); padding:72px 0 76px;
-  background:var(--linia-ukos) right bottom / 48% 70% no-repeat, radial-gradient(60% 80% at 82% 30%, #FBDCDC 0, rgba(251,220,220,0) 70%), linear-gradient(180deg, #FEF6F6 0, #fff 100%);
 }
 .hero:not(.hero-foto) h1{ color:var(--ink); }
 .hero:not(.hero-foto) .lede{ color:var(--ink-soft); }
@@ -1219,7 +1219,7 @@ h3{ line-height:1.25; letter-spacing:-.02em; }
 }
 .naglowek h2{ max-width:24ch; margin:0 auto 16px; text-wrap:balance; }
 .naglowek .lede{ max-width:56ch; margin:0 auto; text-wrap:balance; }
-.section-alt .naglowek-etykieta{ background:#FBDDDD; }
+.section-alt .naglowek-etykieta{ background:var(--accent-tint); }
 .kropka::after{ content:"."; color:var(--accent); }
 .realizacje-podtytul{ letter-spacing:-.02em; }
 
@@ -1244,7 +1244,7 @@ h3{ line-height:1.25; letter-spacing:-.02em; }
 .porownanie tbody tr:last-child th, .porownanie tbody tr:last-child td{ border-bottom:0; }
 .porownanie thead th.nasze{ box-shadow:none; color:var(--accent-dark); }
 
-/* usługi: kafle, pierwszy czerwony i podwójny */
+/* usługi: kafle, pierwszy w kolorze marki i podwójny */
 .uslugi-lista{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; border:0; }
 .uslugi-lista li{ border:0; }
 .uslugi-lista li:first-child{ grid-column:span 2; }
@@ -1257,7 +1257,7 @@ h3{ line-height:1.25; letter-spacing:-.02em; }
 .uslugi-lista a:hover{ border-color:var(--accent); box-shadow:var(--shadow-md); }
 .uslugi-lista .ikona{ margin-bottom:8px; }
 .uslugi-lista li:first-child .ikona, .uslugi-lista li:is(:nth-child(4), :nth-child(8)) .ikona{ background:#fff; }
-.uslugi-lista li:is(:nth-child(4), :nth-child(8)) a{ background:#FCE3E3; border-color:transparent; }
+.uslugi-lista li:is(:nth-child(4), :nth-child(8)) a{ background:var(--accent-tint); border-color:transparent; }
 .ul-nazwa{ font-size:1.25rem; line-height:1.25; letter-spacing:-.02em; }
 .ul-opis{ font-size:.98rem; }
 .ul-strzalka{ margin-top:auto; align-self:flex-end; font-size:1.25rem; line-height:1; color:var(--accent); }
@@ -1283,7 +1283,6 @@ h3{ line-height:1.25; letter-spacing:-.02em; }
 .step h3{ font-size:1.15rem; }
 .section-dark .proces-nota, .proces-nota{ margin-top:48px; padding:22px 28px; border:0; border-radius:22px; background:var(--bg-alt); color:var(--ink-soft); font-size:1rem; }
 .section-dark .proces-nota a{ color:var(--ink); text-decoration-color:var(--accent); }
-#cennik{ background:var(--linia-ukos), radial-gradient(55% 60% at 30% 62%, #FDE6E6 0, rgba(253,230,230,0) 72%), #fff; background-size:100% 100%; }
 
 /* cennik */
 .pricing-wrap{ gap:16px; border:0; background:none; }
@@ -1357,13 +1356,13 @@ h3{ line-height:1.25; letter-spacing:-.02em; }
 .kb-toc, .powiazane{ border:0; }
 .kb-section img, .kb-section .photo-note{ border-radius:22px; }
 
-/* wezwanie na podstronach jasne, kontakt na dole czerwony */
-.cta-block{ background:#FCE3E3; color:var(--ink); border-radius:32px; }
+/* wezwanie na podstronach jasne, kontakt na dole w kolorze */
+.cta-block{ background:var(--accent-tint); color:var(--ink); border-radius:32px; }
 .cta-block h2, .cta-block h3{ color:var(--ink); }
 .cta-block p, .cta-contact{ color:var(--ink-soft); }
 .cta-block .eyebrow.on-dark{ color:var(--accent-dark); }
 .cta-block .cta-contact a{ color:var(--ink); }
-.cta-contact{ border-top-color:rgba(174,28,34,.2); }
+.cta-contact{ border-top-color:rgba(13,90,249,.18); }
 .cta-block .btn-ghost{ background:#fff; border-color:#fff; color:var(--ink); }
 .cta-block .btn-ghost:hover{ background:var(--ink); border-color:var(--ink); color:#fff; }
 .kontakt-pas{ padding:40px 0 88px; background:#fff; }
@@ -1409,7 +1408,7 @@ h3{ line-height:1.25; letter-spacing:-.02em; }
   .step::before{ content:""; top:50px; bottom:8px; left:21px; right:auto; width:1px; transform:none; background:var(--line-strong); }
   .step h3{ padding-top:8px; }
   .section-dark .proces-nota, .proces-nota{ margin-top:32px; }
-  .hero:not(.hero-foto){ padding:44px 0 48px; background:radial-gradient(90% 60% at 100% 0, #FBDCDC 0, rgba(251,220,220,0) 72%), linear-gradient(180deg, #FEF6F6 0, #fff 100%); }
+  .hero:not(.hero-foto){ padding:44px 0 48px; }
   .hero.hero-home{ padding:26px 0 32px; }
   .hero-home h1{ font-size:clamp(1.75rem, 7.7vw, 2.4rem); margin-bottom:.45em; }
   .hero-home .lede{ font-size:1rem; line-height:1.55; margin-bottom:0; }
@@ -1444,4 +1443,151 @@ h3{ line-height:1.25; letter-spacing:-.02em; }
   .kontakt-pas .kontakt-blok{ padding:36px 24px; border-radius:26px; }
   .faq-q{ padding:18px 20px; font-size:1rem; }
   .faq-a{ padding:0 20px 20px; }
+}
+
+/* ==========================================================================
+   KOLORY I RUCH (06.12.2026 wieczór): niebieska paleta, siatka i poświata
+   w tle pierwszego ekranu, zaznaczenie "malowane" pod słowem, wjazd sekcji.
+   Kolory zmienia się w :root na górze pliku (--accent i pochodne).
+   ========================================================================== */
+
+body{ color:var(--ink); }
+h1{ letter-spacing:-.025em; line-height:1.05; }
+h2{ font-size:clamp(2rem, 3.1vw, 2.75rem); line-height:1.1; letter-spacing:-.025em; }
+h3{ font-weight:800; }
+
+/* zaznaczone słowa: jasne tło lekko pochylone, zawsze za literami */
+h1, h2{ position:relative; isolation:isolate; }
+.zazn, .hero h1 .akcent{ position:relative; display:inline-block; color:var(--accent-deep); }
+.zazn::before, .hero h1 .akcent::before{
+  content:""; position:absolute; z-index:-1; inset:.06em -.18em .02em; border-radius:9px;
+  background:var(--accent-tint); transform:skew(-1deg); transform-origin:0 center;
+}
+.section-alt .zazn::before, .hero h1 .akcent::before{ background:#DDE8FF; }
+.kropka::after{ color:inherit; }
+.kropka-po::after{ margin-left:.16em; }
+
+/* góra strony */
+.site-header{ background:rgba(255,255,255,.9); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); }
+.topbar{ background:var(--accent-tint); }
+body:has(.hero-home) .topbar .container > :first-child{ visibility:hidden; } /* godzina jest w pigułce pod spodem */
+
+/* przyciski */
+.btn-primary{ position:relative; overflow:hidden; box-shadow:0 10px 30px -12px rgba(13,90,249,.6); }
+.btn-primary:hover{ background:var(--accent-dark); border-color:var(--accent-dark); }
+.btn-primary::after{
+  content:""; position:absolute; inset:0; pointer-events:none; transform:translateX(-130%);
+  background:linear-gradient(115deg, transparent 32%, rgba(255,255,255,.5) 50%, transparent 68%);
+  animation:polysk 3.4s ease-in-out 1.8s infinite;
+}
+
+/* pierwszy ekran: poświata i siatka */
+.hero:not(.hero-foto){ background:#fff; isolation:isolate; }
+.hero:not(.hero-foto)::before, .hero:not(.hero-foto)::after{ content:""; display:block; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:1; }
+.hero:not(.hero-foto)::before{
+  background:
+    radial-gradient(42% 52% at 12% 6%, rgba(13,90,249,.16), transparent 62%),
+    radial-gradient(46% 56% at 88% 0%, rgba(13,90,249,.12), transparent 62%),
+    radial-gradient(52% 58% at 72% 88%, rgba(13,90,249,.1), transparent 62%);
+  -webkit-mask-image:linear-gradient(#000 58%, transparent); mask-image:linear-gradient(#000 58%, transparent);
+}
+.hero:not(.hero-foto)::after{
+  background:
+    linear-gradient(rgba(13,90,249,.06) 1px, transparent 1px) 0 0 / 44px 44px,
+    linear-gradient(90deg, rgba(13,90,249,.06) 1px, transparent 1px) 0 0 / 44px 44px;
+  -webkit-mask-image:radial-gradient(62% 56% at 50% 34%, #000 20%, transparent 74%); mask-image:radial-gradient(62% 56% at 50% 34%, #000 20%, transparent 74%);
+}
+.hero:not(.hero-foto) .eyebrow{ display:inline-flex; align-items:center; gap:9px; padding:7px 16px; background:var(--accent-tint); color:var(--accent-deep); font-size:.82rem; letter-spacing:0; text-transform:none; }
+.hero:not(.hero-foto) .eyebrow::before{ content:""; width:7px; height:7px; flex:none; border-radius:50%; background:var(--accent); animation:pulsuje 1.8s ease-in-out infinite; }
+.hero-plusy li{ color:var(--accent-deep); }
+.hero-dymek{ border-color:rgba(13,90,249,.14); }
+
+/* nagłówki sekcji: do lewej, mała etykieta wersalikami; cennik, wycena i pytania na środku */
+.naglowek{ text-align:left; }
+.naglowek-etykieta, .section-alt .naglowek-etykieta, .section .eyebrow, .section .eyebrow.on-dark{
+  display:block; padding:0; margin:0 0 14px; border-radius:0; background:none;
+  color:var(--accent-dark); font-size:.78rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+}
+.naglowek h2, .naglowek .lede{ margin-left:0; }
+#cennik .naglowek, #analiza .naglowek{ text-align:center; }
+#cennik .naglowek :is(h2, .lede), #analiza .naglowek :is(h2, .lede){ margin-left:auto; }
+
+/* karty */
+.uslugi-lista a{ box-shadow:var(--poswiata); }
+.uslugi-lista li:is(:nth-child(4), :nth-child(8)) a{ box-shadow:none; }
+.uslugi-lista a:hover{ border-color:var(--accent); }
+.step-num, .section-dark .step-num{ background:var(--accent); color:#fff; }
+.sprawdzamy{ background:var(--accent-tint); }
+.przekroj, .porownanie-wrap, .wiedza-karta, .card{ box-shadow:var(--poswiata); }
+.przekroj-frezowanie{ box-shadow:0 0 0 1px var(--accent), var(--poswiata-duza); }
+.przekroj svg text.czerwony{ fill:var(--accent); }
+
+/* cennik */
+#cennik{ background:var(--bg-alt); }
+#cennik + #analiza{ background:#fff; }
+.price-card.featured{ border:2px solid var(--accent); }
+.price-card.featured .amount{ color:var(--ink); }
+.price-card.featured .unit{ color:var(--accent-dark); font-weight:700; }
+.price-card.featured .price-list{ gap:12px; }
+.price-card.featured .price-list li{ padding:0; border:0; border-radius:0; }
+.price-card.featured .price-list svg{ width:24px; height:24px; padding:6px; border-radius:50%; }
+
+/* pytania: jedna kolumna na środku */
+.faq-uklad{ display:grid; grid-template-columns:minmax(0,1fr); gap:0; max-width:1024px; }
+.faq-uklad .faq-bok{ display:contents; }
+.faq-uklad .faq-bok h2{ order:1; max-width:24ch; margin:0 auto 14px; text-align:center; }
+.faq-uklad .faq-bok .lede{ order:2; margin:0 auto 40px; text-align:center; }
+.faq-uklad .faq-list{ order:3; width:100%; }
+.faq-uklad .faq-pomoc{ order:4; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:6px 24px; margin-top:28px; padding:0; background:none; text-align:center; }
+.faq-uklad .faq-pomoc p{ margin:0; }
+.faq-item, .faq-item:not([open]){ border:0; border-radius:24px; transition:background-color .2s ease; }
+.faq-item[open]{ background:#fff; box-shadow:0 0 0 1px var(--line), var(--poswiata); }
+.faq-item[open] .faq-q{ color:var(--ink); }
+.faq-q .plus{ color:var(--accent); transition:transform .2s ease; }
+.faq-q .plus::before, .faq-q .plus::after{ width:14px; background:var(--accent); }
+.faq-q .plus::after{ width:2px; height:14px; }
+.faq-item[open] .faq-q .plus{ transform:rotate(45deg); }
+.faq-item[open] .faq-q .plus::after{ transform:translate(-50%,-50%); }
+
+/* panele i stopka */
+.cta-block .eyebrow.on-dark{ color:var(--accent-dark); }
+.kontakt-blok.kontakt-side{ background:var(--accent-mocny); }
+.site-footer{ background:var(--accent-tint); color:var(--ink-soft); }
+.footer-brand p, .footer-col span, .footer-autor, .footer-bottom{ color:var(--ink-soft); }
+.footer-col h3, .footer-col h4{ color:var(--ink); border-bottom-color:rgba(13,90,249,.16); }
+.footer-col a, .footer-bottom a{ color:var(--ink-soft); }
+.footer-col a[href^="tel"]{ color:var(--ink); }
+.footer-col a:hover, .footer-bottom a:hover{ color:var(--accent-dark); }
+.footer-bottom{ border-top-color:rgba(13,90,249,.16); }
+
+/* ruch */
+@keyframes wjazd{ from{ opacity:0; transform:translateY(18px); } }
+@keyframes maluj{ from{ transform:skew(-1deg) scaleX(0); } }
+@keyframes unosi{ 50%{ transform:translateY(-6px); } }
+@keyframes pulsuje{ 50%{ opacity:.4; } }
+@keyframes polysk{ 45%, 100%{ transform:translateX(130%); } }
+.hero:not(.hero-foto):not(.hero-home) .container > *, .hero-home .hero-copy > *, .hero-home .hero-foto-karta{ animation:wjazd .7s cubic-bezier(.2,.6,.2,1) both; }
+.hero .container > :nth-child(2), .hero-home .hero-copy > :nth-child(2){ animation-delay:.08s; }
+.hero .container > :nth-child(3), .hero-home .hero-copy > :nth-child(3){ animation-delay:.16s; }
+.hero .container > :nth-child(4), .hero-home .hero-copy > :nth-child(4){ animation-delay:.24s; }
+.hero .container > :nth-child(5), .hero-home .hero-copy > :nth-child(n+5){ animation-delay:.32s; }
+.hero h1 .akcent::before{ animation:maluj .55s cubic-bezier(.2,.6,.2,1) .7s both; }
+.hero-dymek-1{ animation:unosi 5s ease-in-out infinite; }
+.hero-dymek-2{ animation:unosi 6s ease-in-out .8s infinite; }
+/* klasy rv i rv-in dokłada main.js, więc bez skryptu wszystko widać od razu */
+.rv{ opacity:0; transform:translateY(14px); }
+.rv.rv-in{ opacity:1; transform:none; transition:opacity .6s cubic-bezier(.2,.6,.2,1), transform .6s cubic-bezier(.2,.6,.2,1); }
+.rv .zazn::before{ transform:skew(-1deg) scaleX(0); }
+.rv.rv-in .zazn::before{ transform:skew(-1deg) scaleX(1); transition:transform .55s cubic-bezier(.2,.6,.2,1) .15s; }
+@media (prefers-reduced-motion:reduce){
+  .hero *, .hero *::before, .btn-primary::after, .hero .eyebrow::before{ animation:none !important; }
+}
+
+@media (max-width:760px){
+  .topbar{ display:none; }
+  h2{ font-size:2rem; }
+  .hero-home h1{ font-size:clamp(1.65rem, 7.35vw, 2.4rem); }
+  .hero:not(.hero-foto) .eyebrow{ margin-bottom:14px; }
+  .hero.hero-home{ padding-top:20px; }
+  .faq-uklad .faq-bok .lede{ margin-bottom:28px; }
 }

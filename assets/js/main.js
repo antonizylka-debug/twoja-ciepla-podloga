@@ -617,3 +617,28 @@
   }
 
 })();
+
+/* Wjazd sekcji przy przewijaniu. Ukrywamy tylko to, co jest jeszcze pod ekranem;
+   bez skryptu albo przy wyłączonych animacjach wszystko widać od razu. */
+(function(){
+  if(!("IntersectionObserver" in window) || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var co = ".naglowek, .liczby li, .intro-grid > *, .remont-nawiazanie, .przekroj, .porownanie-wrap, .uslugi-lista li, .step, .proces-nota, .price-card, .ank, .galeria-zdjec > *, .manifold-photo, .onas-foto, .onas-fakty li, .faq-uklad h2, .faq-item, .wiedza-karta, .grid-3 > *, .compendium-banner, .cta-block, .kontakt-pas .kontakt-blok";
+  var io = new IntersectionObserver(function(wpisy){
+    wpisy.forEach(function(w){
+      if(!w.isIntersecting) return;
+      var el = w.target;
+      io.unobserve(el);
+      el.classList.add("rv-in");
+      setTimeout(function(){ el.classList.remove("rv", "rv-in"); el.style.transitionDelay = ""; }, 1200);
+    });
+  }, { rootMargin: "0px 0px -6% 0px" });
+  var lista = Array.prototype.filter.call(document.querySelectorAll(co), function(el){
+    return el.getBoundingClientRect().top > window.innerHeight && !el.parentElement.closest(co);
+  });
+  lista.forEach(function(el){
+    var nr = Array.prototype.indexOf.call(el.parentElement.children, el);
+    if(!el.matches(".naglowek, .faq-item")) el.style.transitionDelay = Math.min(nr % 4, 3) * 70 + "ms";
+    el.classList.add("rv");
+    io.observe(el);
+  });
+})();
