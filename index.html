@@ -22,8 +22,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2026120615">
-<link rel="stylesheet" href="assets/css/glowna.css?v=2026120615">
+<link rel="stylesheet" href="assets/css/style.css?v=2026120616">
+<link rel="stylesheet" href="assets/css/glowna.css?v=2026120616">
+<link rel="stylesheet" href="assets/css/petla.css?v=2026120616">
 
 <script type="application/ld+json">
 {
@@ -273,6 +274,43 @@
           <button type="button" aria-label="Odtwórz film"><svg class="start" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pauza" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section dm-sekcja" id="dom">
+    <div class="container">
+      <div class="section-head">
+        <h2>Cały dom z jednego rozdzielacza</h2>
+        <p class="lede">Każda pętla wychodzi z rozdzielacza i do niego wraca. Wybierz pomieszczenie, a zobaczysz jego trasę.</p>
+      </div>
+      <div class="dm">
+        <svg class="dm-svg dm-dom" viewBox="-12 -12 1064 644" role="img" aria-label="Rzut domu: osiem pętli ogrzewania podłogowego rozchodzi się z rozdzielacza w korytarzu do pomieszczeń">
+          <g class="dm-plan">
+            <rect class="podl" width="1040" height="620"/>
+            <rect class="zab" x="800" y="5" width="235" height="65"/><rect class="zab" x="5" y="572" width="210" height="43"/>
+            <g class="dm-petle"></g>
+            <path class="mur" d="M0 250H190M280 250H410M495 250H505M590 250H795M890 250H1040M0 370H125M220 370H410M495 370H500M280 0V250M500 0V250M795 0V250M220 370V620M500 370V620"/>
+            <path class="mur zewn" d="M0 0H1040V620H0Z"/>
+            <path class="szyba" d="M560 620H980M290 620H430M50 620H170M70 0H210M340 0H440M580 0H715M880 0H960M1040 430V560"/>
+            <rect x="484" y="252" width="32" height="116" rx="7" fill="#0B1430"/><path d="M495 264V356" stroke="#E5322D" stroke-width="6" stroke-linecap="round"/><path d="M506 264V356" stroke="#5C93FF" stroke-width="6" stroke-linecap="round"/>
+            <rect class="dm-pokoj" data-pole="0" x="500" y="370" width="270" height="250"/><rect class="dm-pokoj" data-pole="1" x="770" y="370" width="270" height="250"/><rect class="dm-pokoj" data-pole="2" x="220" y="370" width="280" height="250"/><rect class="dm-pokoj" data-pole="3" x="0" y="370" width="220" height="250"/><rect class="dm-pokoj" data-pole="4" x="0" y="0" width="280" height="250"/><rect class="dm-pokoj" data-pole="5" x="280" y="0" width="220" height="250"/><rect class="dm-pokoj" data-pole="6" x="500" y="0" width="295" height="250"/><rect class="dm-pokoj" data-pole="7" x="795" y="0" width="245" height="250"/>
+            <g class="dm-numery"></g>
+          </g>
+        </svg>
+        <ol class="dm-lista">
+          <li><button type="button" aria-pressed="false"><span>1</span><b>Salon, pętla 1</b><i></i><em></em></button></li>
+          <li><button type="button" aria-pressed="false"><span>2</span><b>Salon, pętla 2</b><i></i><em></em></button></li>
+          <li><button type="button" aria-pressed="false"><span>3</span><b>Gabinet</b><i></i><em></em></button></li>
+          <li><button type="button" aria-pressed="false"><span>4</span><b>Kuchnia i korytarz</b><i></i><em></em></button></li>
+          <li><button type="button" aria-pressed="false"><span>5</span><b>Sypialnia</b><i></i><em></em></button></li>
+          <li><button type="button" aria-pressed="false"><span>6</span><b>Pokój</b><i></i><em></em></button></li>
+          <li><button type="button" aria-pressed="false"><span>7</span><b>Pokój</b><i></i><em></em></button></li>
+          <li><button type="button" aria-pressed="false"><span>8</span><b>Łazienka i korytarz</b><i></i><em></em></button></li>
+        </ol>
+      </div>
+      <ul class="dm-trzy"><li><b>Korytarz bez osobnej pętli</b>Grzeją go dojścia do pokoi, które i tak przez niego biegną.</li><li><b>Puste miejsca wypętlone</b>Tam, gdzie dojść nie ma, rurę dokłada krótsza pętla, jeśli ma zapas długości. Tu kuchnia i łazienka.</li><li><b>Salon na dwie pętle</b>Jedna byłaby za długa i stawiałaby wodzie za duży opór.</li></ul>
+      <p class="dm-nota">Przykładowy dom. Długości liczone dla rozstawu 12 cm razem z dojściem, odstępy na rysunku są powiększone.</p>
+      <p class="dm-dalej"><a href="uklad-slimakowy-schemat.html">Zobacz krok po kroku, jak powstaje jedna pętla</a></p>
     </div>
   </section>
 
@@ -994,7 +1032,8 @@
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="assets/js/main.js?v=2026120615"></script>
-<script src="assets/js/glowna.js?v=2026120615"></script>
+<script src="assets/js/main.js?v=2026120616"></script>
+<script src="assets/js/glowna.js?v=2026120616"></script>
+<script src="assets/js/petla.js?v=2026120616"></script>
 </body>
 </html>
