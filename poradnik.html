@@ -19,10 +19,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2026120612">
+<link rel="stylesheet" href="assets/css/style.css?v=2026120613">
+<link rel="stylesheet" href="assets/css/podstrony.css?v=2026120613">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
 </head>
-<body>
+<body class="podstrona">
 <a class="skip-link" href="#tresc">Przejdź do treści</a>
 <div class="topbar">
   <div class="container">
@@ -39,14 +40,43 @@
     </a>
 
     <nav class="main-nav" aria-label="Nawigacja główna" id="main-nav">
+      <div class="menu-grupa">
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-uslugi">Usługi<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
+        <div class="menu-panel" id="menu-uslugi">
+          <div class="menu-linki">
+            <a href="index.html#czym-jest"><b>Frezowanie pod podłogówkę</b><span>Rowki w Twojej wylewce, bez skuwania</span></a>
+            <a href="poradnik-frezowanie-czy-tradycyjna-podlogowka.html"><b>Tradycyjna podłogówka</b><span>Rury na płytach, zanim powstanie wylewka</span></a>
+            <a href="czy-frezowane-ogrzewanie-podlogowe-sprawdzi-sie-w-bloku.html"><b>Podłogówka w bloku</b><span>Bez podnoszenia podłogi</span></a>
+            <a href="ogrzewanie-podlogowe-w-remoncie-bez-kucia.html"><b>Remont i stary dom</b><span>Ogrzewanie w istniejącej posadzce</span></a>
+            <a href="automatyka.html"><b>Automatyka</b><span>Termostaty i sterowniki TECH</span></a>
+            <a href="usuwanie-kleju.html"><b>Usuwanie kleju</b><span>Szlifowanie z odciągiem pyłu</span></a>
+            <a href="masy-samopoziomujace.html"><b>Masy samopoziomujące</b><span>Równe podłoże pod nową podłogę</span></a>
+            <a href="index.html#uslugi"><b>Kotłownie i wod-kan</b><span>Montaż i modernizacja w domach</span></a>
+          </div>
+          <a class="menu-karta" href="index.html#analiza"><b>Nie wiesz, co wybrać?</b><span>Podaj miejscowość i metraż, dodaj zdjęcia posadzki. Powiemy, co się u Ciebie sprawdzi.</span><i>Zapytaj o wycenę →</i></a>
+        </div>
+      </div>
       <a href="index.html#cennik">Cennik</a>
       <a href="index.html#realizacje">Realizacje</a>
-      <a href="automatyka.html">Automatyka</a>
-      <a href="usuwanie-kleju.html">Usuwanie kleju</a>
-      <a href="masy-samopoziomujace.html">Masy samopoziomujące</a>
-      <a href="narzedzia.html">Narzędzia</a>
-      <a href="poradnik.html" aria-current="page">Poradnik</a>
-      <a href="kompendium-wiedzy.html">Wiedza</a>
+      <a href="index.html#proces">Jak pracujemy</a>
+      <div class="menu-grupa">
+        <button type="button" class="menu-btn tu" aria-expanded="false" aria-controls="menu-wiedza">Wiedza<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
+        <div class="menu-panel" id="menu-wiedza">
+          <div class="menu-linki">
+            <a href="poradnik.html" aria-current="page"><b>Wszystkie poradniki</b><span>Koszty, podłogi, temperatura, usterki</span></a>
+            <a href="kompendium-wiedzy.html"><b>Kompendium wiedzy</b><span>Całe frezowanie w jednym miejscu</span></a>
+            <a href="narzedzia.html"><b>Narzędzia</b><span>Porównywarka, harmonogram, konfigurator</span></a>
+            <a href="czy-frezowanie-pod-ogrzewanie-podlogowe-jest-dobre-wady-i-zalety.html"><b>Wady i zalety frezowania</b><span>Kiedy warto, a kiedy nie</span></a>
+            <a href="czy-frezowanie-mozna-wykonac-w-wylewce.html"><b>Czy Twoja wylewka się nadaje</b><span>Grubość, rodzaj i stan posadzki</span></a>
+            <a href="frezowanie-pod-ogrzewanie-podlogowe-cena.html"><b>Ile kosztuje frezowanie</b><span>Stawka i co zmienia cenę</span></a>
+            <a href="poradnik-jaka-podloga-na-ogrzewanie-podlogowe.html"><b>Jaka podłoga na ogrzewanie</b><span>Płytki, winyl, panele, deska</span></a>
+            <a href="index.html#faq"><b>Częste pytania</b><span>Krótkie odpowiedzi</span></a>
+          </div>
+          <a class="menu-karta" href="narzedzia.html"><b>Policz to sam</b><span>Porównaj frezowanie z tradycyjną podłogówką i sprawdź, ile dni potrwają prace.</span><i>Otwórz narzędzia →</i></a>
+        </div>
+      </div>
+      <a href="index.html#dlaczego-my">O firmie</a>
+      <a href="index.html#kontakt">Kontakt</a>
       <div class="mobile-only">
         <a href="tel:+48795737509" class="phone-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -76,137 +106,123 @@
 
 <main id="tresc" tabindex="-1">
 
-  <section class="hero">
+  <section class="hero p-hero">
     <div class="container">
-      <div class="hero-copy" style="max-width:760px">
+      <div class="hero-copy">
         <span class="eyebrow on-dark">Poradnik</span>
         <h1>Co warto wiedzieć, zanim położysz ogrzewanie podłogowe</h1>
         <p class="lede">Bez ogólników. Piszemy o tym, co realnie decyduje o tym, czy podłoga będzie grzać i ile to będzie kosztować.</p>
       </div>
+      <div class="p-hero-media"><figure class="p-foto pion"><img width="960" height="1280" src="assets/img/male/zwoj-rury-na-budowie.webp" alt="Zwój zielonej rury i rozwijak na podłodze z wyfrezowanymi rowkami" fetchpriority="high"></figure></div>
     </div>
   </section>
 
   <section class="section">
     <div class="container">
       <div class="poradnik-lista">
-        <a class="card poradnik-card" href="czy-frezowanie-pod-ogrzewanie-podlogowe-jest-dobre-wady-i-zalety.html">
+        <a class="card poradnik-card z-foto" href="czy-frezowanie-pod-ogrzewanie-podlogowe-jest-dobre-wady-i-zalety.html">
           <h2>Czy frezowanie to dobre rozwiązanie?</h2>
           <p>Frezowanie pod ogrzewanie podłogowe: realne zalety, uczciwie wymienione wady i sytuacje, w których to rozwiązanie sprawdza się najlepiej.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="720" src="assets/img/male/rury-w-rowkach-slimak.webp" alt="" loading="lazy">
         </a>
-        <a class="card poradnik-card" href="ogrzewanie-podlogowe-w-remoncie-bez-kucia.html">
+        <a class="card poradnik-card z-foto" href="ogrzewanie-podlogowe-w-remoncie-bez-kucia.html">
           <h2>Ogrzewanie podłogowe w remoncie i starym domu</h2>
           <p>Czy da się zrobić podłogówkę bez kucia posadzki: trzy sposoby, warunki dla wylewki i to, jak wygląda remont krok po kroku.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="720" src="assets/img/male/petle-we-frezowanej-posadzce.webp" alt="" loading="lazy">
         </a>
-        <a class="card poradnik-card" href="frezowanie-pod-ogrzewanie-podlogowe-cena.html">
+        <a class="card poradnik-card z-foto" href="frezowanie-pod-ogrzewanie-podlogowe-cena.html">
           <h2>Ile kosztuje frezowanie pod ogrzewanie podłogowe</h2>
           <p>Cennik frezowania: stawka za metr kwadratowy, co obejmuje i jakie czynniki zmieniają cenę.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="720" src="assets/img/male/petle-slimak-w-wylewce.webp" alt="" loading="lazy">
         </a>
-        <a class="card poradnik-card" href="czy-frezowanie-mozna-wykonac-w-wylewce.html">
+        <a class="card poradnik-card z-foto" href="czy-frezowanie-mozna-wykonac-w-wylewce.html">
           <h2>Czy frezowanie można wykonać w wylewce?</h2>
           <p>Jaka wylewka nadaje się pod frezowanie: grubość, rodzaj i stan techniczny posadzki oraz sposób, w jaki to sprawdzamy przed wyceną.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="720" src="assets/img/male/frezarka-z-odkurzaczem.webp" alt="" loading="lazy">
         </a>
-        <a class="card poradnik-card" href="czy-frezowane-ogrzewanie-podlogowe-sprawdzi-sie-w-bloku.html">
+        <a class="card poradnik-card z-foto" href="czy-frezowane-ogrzewanie-podlogowe-sprawdzi-sie-w-bloku.html">
           <h2>Czy sprawdzi się w bloku?</h2>
           <p>Frezowane ogrzewanie podłogowe w bloku: od czego zależy wykonalność, jakie formalności czekają i kiedy takie rozwiązanie ma największy sens.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="720" src="assets/img/male/rury-przykrywane-klejem.webp" alt="" loading="lazy">
         </a>
-        <a class="card poradnik-card" href="poradnik-ile-kosztuje-ogrzewanie-podlogowe.html">
+        <a class="card poradnik-card z-foto" href="poradnik-ile-kosztuje-ogrzewanie-podlogowe.html">
           <h2>Ile kosztuje ogrzewanie podłogowe</h2>
           <p>Ile kosztuje ogrzewanie podłogowe: montaż, rachunki miesięczne i porównanie z grzejnikami. Konkretne widełki i to, co realnie decyduje o cenie.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="720" src="assets/img/male/rowki-zaciagniete-klejem.webp" alt="" loading="lazy">
         </a>
-        <a class="card poradnik-card" href="poradnik-temperatura-ogrzewania-podlogowego.html">
+        <a class="card poradnik-card z-foto" href="poradnik-temperatura-ogrzewania-podlogowego.html">
           <h2>Jaka temperatura na podłogówce</h2>
           <p>Jaka temperatura zasilania i powierzchni podłogi jest właściwa dla ogrzewania podłogowego, po co jest krzywa grzewcza i dlaczego wyższa nastawa nie znaczy cieplej.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="640" src="assets/img/male/ciepla-podloga-salon.webp" alt="" loading="lazy">
         </a>
-        <a class="card poradnik-card" href="poradnik-ogrzewanie-podlogowe-pompa-ciepla.html">
+        <a class="card poradnik-card z-foto" href="poradnik-ogrzewanie-podlogowe-pompa-ciepla.html">
           <h2>Podłogówka a pompa ciepła</h2>
           <p>Dlaczego pompa ciepła i ogrzewanie podłogowe pracują najlepiej razem, jaki rozstaw rur wybrać i co zrobić, gdy w domu zostają jeszcze grzejniki.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="640" src="assets/img/male/dom-z-pompa-ciepla.webp" alt="" loading="lazy">
         </a>
-        <a class="card poradnik-card" href="poradnik-podlogowka-nie-grzeje.html">
+        <a class="card poradnik-card z-foto" href="poradnik-podlogowka-nie-grzeje.html">
           <h2>Gdy podłogówka nie grzeje</h2>
           <p>Dlaczego ogrzewanie podłogowe grzeje słabo lub nierówno: zapowietrzenie, źle wyregulowane przepływy, zbyt gruba okładzina i inne typowe przyczyny.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="540" src="assets/img/male/rozdzielacz-w-szafce.webp" alt="" loading="lazy">
         </a>
-        <a class="card poradnik-card" href="poradnik-jaka-podloga-na-ogrzewanie-podlogowe.html">
+        <a class="card poradnik-card z-foto" href="poradnik-jaka-podloga-na-ogrzewanie-podlogowe.html">
           <h2>Jaka podłoga na ogrzewanie podłogowe</h2>
           <p>Płytki, panele, winyl czy deska na ogrzewanie podłogowe. Opór cieplny, oznaczenia na opakowaniu i to, co naprawdę ma znaczenie przy frezowanym ogrzewaniu.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="640" src="assets/img/male/probki-podlog.webp" alt="" loading="lazy">
         </a>
-        <a class="card poradnik-card" href="poradnik-wodne-czy-elektryczne.html">
+        <a class="card poradnik-card z-foto" href="poradnik-wodne-czy-elektryczne.html">
           <h2>Wodne czy elektryczne</h2>
           <p>Wodne ogrzeje także łazienkę i małe pomieszczenia. Ile kosztuje eksploatacja i gdzie elektryka faktycznie ma sens.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="540" src="assets/img/male/rury-plyty-systemowe.webp" alt="" loading="lazy">
         </a>
-        <a class="card poradnik-card" href="poradnik-ogrzewanie-podlogowe-w-garazu.html">
+        <a class="card poradnik-card z-foto" href="poradnik-ogrzewanie-podlogowe-w-garazu.html">
           <h2>Ogrzewanie podłogowe w garażu</h2>
           <p>Ogrzewanie podłogowe w garażu: jaka temperatura ma sens, dlaczego kluczowa jest izolacja pod posadzką i czy da się to zrobić przy remoncie przez frezowanie.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="720" src="assets/img/male/rowki-duze-pomieszczenie.webp" alt="" loading="lazy">
         </a>
-        <a class="card poradnik-card" href="poradnik-mieszkanie-deweloperskie.html">
+        <a class="card poradnik-card z-foto" href="poradnik-mieszkanie-deweloperskie.html">
           <h2>Mieszkanie od dewelopera</h2>
           <p>Ogrzewanie podłogowe w mieszkaniu deweloperskim: co sprawdzić przed odbiorem, czy da się dołożyć podłogówkę do gotowej wylewki i o co zapytać zarządcę.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="720" src="assets/img/male/wylewka-po-montazu.webp" alt="" loading="lazy">
         </a>
-        <a class="card poradnik-card" href="poradnik-frezowanie-czy-tradycyjna-podlogowka.html">
+        <a class="card poradnik-card z-foto" href="poradnik-frezowanie-czy-tradycyjna-podlogowka.html">
           <h2>Frezowanie a tradycyjna podłogówka</h2>
           <p>Frezowanie w istniejącej wylewce kontra klasyczna podłogówka na izolacji: różnice w czasie, kosztach, wysokości podłogi i szybkości nagrzewania.</p>
           <span class="poradnik-more">Czytaj →</span>
+          <img width="960" height="536" src="assets/img/male/tradycyjna-podlogowka-warstwy.webp" alt="" loading="lazy">
         </a>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt">
+  <section class="section" id="kontakt">
     <div class="container">
-      <div class="cta-block">
-        <span class="eyebrow on-dark">Bezpłatna wycena</span>
+      <div class="g-blok g-koniec">
+        <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M59.5,-46L59.5,444.4Q59.5,456.5 71.6,456.5L1128.4,456.5Q1140.5,456.5 1140.5,444.4L1140.5,105.8Q1140.5,93.8 1128.4,93.8L132.1,93.8Q120,93.8 120.0,105.8L120.0,383.9Q120,396 132.1,396.0L1067.9,396.0Q1080,396 1080.0,383.9L1080.0,166.3Q1080,154.2 1067.9,154.2L192.5,154.2Q180.4,154.2 180.4,166.3L180.4,323.5Q180.4,335.6 192.5,335.6L1007.5,335.6Q1019.6,335.6 1019.6,323.5L1019.6,226.8Q1019.6,214.7 1007.5,214.7L253.0,214.7Q240.9,214.7 240.9,226.8L240.9,263.0Q240.9,275.1 253.0,275.1L603.0,275.1Q615.1,275.1 615.1,263.0L615.1,257.0Q615.1,244.9 627.2,244.9L977.3,244.9Q989.3,244.9 989.3,257.0L989.3,293.3Q989.3,305.3 977.3,305.3L222.7,305.3Q210.7,305.3 210.7,293.3L210.7,196.5Q210.7,184.4 222.7,184.4L1037.7,184.4Q1049.8,184.4 1049.8,196.5L1049.8,353.7Q1049.8,365.8 1037.7,365.8L162.3,365.8Q150.2,365.8 150.2,353.7L150.2,136.1Q150.2,124 162.3,124.0L1098.2,124.0Q1110.3,124 1110.3,136.1L1110.3,414.2Q1110.3,426.3 1098.2,426.3L101.8,426.3Q89.7,426.3 89.7,414.2L89.7,75.6Q89.7,63.5 101.8,63.5L1158.6,63.5Q1170.7,63.5 1170.7,75.6L1170.7,474.6Q1170.7,486.7 1158.6,486.7L41.4,486.7Q29.3,486.7 29.3,474.6L29.3,-46"/></svg>
         <h2>Masz pytanie spoza listy?</h2>
         <p>Zadzwoń albo wypełnij ankietę. Odpowiadamy konkretnie, także wtedy, gdy odpowiedź brzmi „u Was się nie da”.</p>
-        <div class="cta-actions">
-          <a href="tel:+48795737509" class="btn btn-primary">Zadzwoń: 795 737 509</a>
-          <a href="index.html#analiza" class="btn btn-ghost">Wypełnij ankietę</a>
-        </div>
+        <div class="g-koniec-akcje"><a href="tel:+48795737509" class="btn btn-light">Zadzwoń: 795 737 509</a>
+          <a href="index.html#analiza" class="btn btn-tel">Wypełnij ankietę</a></div>
+        <p class="male">Przemysław Żyłka, Podłogówka IQ</p>
       </div>
     </div>
   </section>
 
 </main>
 
-
-<section class="section kontakt-pas">
-  <div class="container">
-    <div class="kontakt-blok">
-      <div class="kontakt-kol">
-        <h2>Kontakt z nami</h2>
-        <ul class="kontakt-lista">
-          <li>
-            <span class="kontakt-ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/></svg></span>
-            <span>Przemysław Żyłka</span>
-          </li>
-          <li>
-            <span class="kontakt-ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-            <a href="tel:+48795737509">795 737 509</a>
-          </li>
-        </ul>
-        <a href="index.html#analiza" class="btn btn-light btn-sm kontakt-cta">Zamów bezpłatną wycenę</a>
-      </div>
-
-      <div class="kontakt-kol">
-        <h2>O nas</h2>
-        <p>Specjalizujemy się we frezowaniu posadzek pod ogrzewanie podłogowe oraz w montażu ogrzewania podłogowego. Robimy to bez skuwania wylewki i bez podnoszenia poziomu podłogi, a powierzchnię do 100 m² jesteśmy w stanie sfrezować w jeden dzień.</p>
-        <p>Bierzemy na siebie całość: projekt rozkładu pętli, frezowanie, ułożenie rur, podłączenie do źródła ciepła i próbę szczelności.</p>
-        <p class="kontakt-mocne">Nasze usługi świadczymy na terenie całej Polski.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <footer class="site-footer">
   <div class="container">
@@ -218,30 +234,45 @@
         <p>Frezujemy posadzki pod ogrzewanie podłogowe i montujemy instalację w domach oraz mieszkaniach w całej Polsce.</p>
       </div>
       <div class="footer-col">
-        <h3>Nawigacja</h3>
-        <a href="index.html#proces">Jak pracujemy</a>
-        <a href="index.html#cennik">Cennik</a>
-        <a href="index.html#realizacje">Realizacje</a>
-        <a href="index.html#dlaczego-my">O firmie</a>
+        <h3>Usługi</h3>
+        <a href="index.html#czym-jest">Frezowanie pod podłogówkę</a>
+        <a href="poradnik-frezowanie-czy-tradycyjna-podlogowka.html">Tradycyjna podłogówka</a>
+        <a href="czy-frezowane-ogrzewanie-podlogowe-sprawdzi-sie-w-bloku.html">Podłogówka w bloku</a>
+        <a href="ogrzewanie-podlogowe-w-remoncie-bez-kucia.html">Remont i stary dom</a>
         <a href="automatyka.html">Automatyka</a>
         <a href="usuwanie-kleju.html">Usuwanie kleju</a>
         <a href="masy-samopoziomujace.html">Masy samopoziomujące</a>
-        <a href="poradnik.html">Poradnik</a>
-        <a href="kompendium-wiedzy.html">Kompendium wiedzy</a>
-        <a href="ogrzewanie-podlogowe-lodz-lodzkie.html">Łódź i łódzkie</a>
+        <a href="index.html#uslugi">Kotłownie i wod-kan</a>
       </div>
       <div class="footer-col">
-        <h3>Dane firmy</h3>
+        <h3>Wiedza</h3>
+        <a href="poradnik.html">Wszystkie poradniki</a>
+        <a href="kompendium-wiedzy.html">Kompendium wiedzy</a>
+        <a href="narzedzia.html">Narzędzia</a>
+        <a href="czy-frezowanie-pod-ogrzewanie-podlogowe-jest-dobre-wady-i-zalety.html">Wady i zalety frezowania</a>
+        <a href="czy-frezowanie-mozna-wykonac-w-wylewce.html">Czy Twoja wylewka się nadaje</a>
+        <a href="frezowanie-pod-ogrzewanie-podlogowe-cena.html">Ile kosztuje frezowanie</a>
+        <a href="poradnik-jaka-podloga-na-ogrzewanie-podlogowe.html">Jaka podłoga na ogrzewanie</a>
+        <a href="index.html#faq">Częste pytania</a>
+      </div>
+      <div class="footer-col">
+        <h3>Firma</h3>
+        <a href="index.html#cennik">Cennik</a>
+        <a href="index.html#realizacje">Realizacje</a>
+        <a href="index.html#proces">Jak pracujemy</a>
+        <a href="index.html#dlaczego-my">O firmie</a>
+        <a href="ogrzewanie-podlogowe-lodz-lodzkie.html">Łódź i łódzkie</a>
+        <a href="index.html#analiza">Bezpłatna wycena</a>
+      </div>
+      <div class="footer-col footer-kontakt">
+        <h3>Kontakt</h3>
+        <a href="tel:+48795737509">795 737 509</a>
+        <a href="https://www.facebook.com/profile.php?id=61551020901918" target="_blank" rel="noopener">Facebook</a>
         <span>Podłogówka IQ</span>
         <span>Przemysław Żyłka</span>
         <span>Luboszewy 46</span>
         <span>97-217 Lubochnia</span>
         <span>NIP 7732194846</span>
-      </div>
-      <div class="footer-col">
-        <h3>Kontakt</h3>
-        <a href="tel:+48795737509">795 737 509</a>
-        <a href="https://www.facebook.com/profile.php?id=61551020901918" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -252,6 +283,18 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=2026120612"></script>
+<div class="pasek-mobilny">
+  <a href="tel:+48795737509" class="pasek-tel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Zadzwoń
+  </a>
+  <a href="index.html#analiza" class="pasek-wycena">Zapytaj o wycenę</a>
+</div>
+
+<button type="button" class="do-gory" id="doGory" aria-label="Wróć na górę">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="assets/js/main.js?v=2026120613"></script>
 </body>
 </html>

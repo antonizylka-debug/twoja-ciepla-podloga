@@ -12,27 +12,6 @@
     new IntersectionObserver(function(w){ fn(w[w.length - 1].isIntersecting); }, { threshold:prog }).observe(el);
   }
 
-  /* ---------- film w ramce: gra tylko, gdy go widać ---------- */
-  var film = $(".g-telefon video"), filmPrzycisk = $(".g-telefon button");
-  if(film && filmPrzycisk){
-    var zatrzymanyRecznie = bezRuchu;
-    var opisz = function(){
-      filmPrzycisk.setAttribute("aria-label", film.paused ? "Odtwórz film" : "Zatrzymaj film");
-      filmPrzycisk.classList.toggle("gra", !film.paused);
-    };
-    var graj = function(){ var p = film.play(); if(p && p.catch) p.catch(function(){}); };
-    film.addEventListener("play", opisz);
-    film.addEventListener("pause", opisz);
-    filmPrzycisk.addEventListener("click", function(){
-      zatrzymanyRecznie = !film.paused;
-      if(film.paused) graj(); else film.pause();
-    });
-    naEkranie(film, .35, function(widac){
-      if(widac && !zatrzymanyRecznie) graj(); else if(!widac) film.pause();
-    });
-    opisz();
-  }
-
   /* ---------- przekrój: frezowanie / tradycyjna ---------- */
   var por = $(".g-por");
   if(por){
@@ -57,45 +36,7 @@
   }
 
   /* ---------- kalkulator: metraż, stawka, rysunek pętli ---------- */
-  function zaokraglona(p, r){
-    var k = function(z, q){
-      var l = Math.hypot(q[0] - z[0], q[1] - z[1]) || 1, m = Math.min(r, l / 2);
-      return [(z[0] + (q[0] - z[0]) / l * m).toFixed(1), (z[1] + (q[1] - z[1]) / l * m).toFixed(1)];
-    };
-    var j = function(q){ return q.map(function(n){ return +n.toFixed(1); }); };
-    var d = "M" + j(p[0]);
-    for(var i = 1; i < p.length - 1; i++) d += "L" + k(p[i], p[i - 1]) + "Q" + j(p[i]) + " " + k(p[i], p[i + 1]);
-    return d + "L" + j(p[p.length - 1]);
-  }
-  /* Układ ślimakowy wg wzoru od Antoniego (06.12.2026): zasilanie i powrót wchodzą obok siebie
-     przez jedno przejście, idą wzdłuż ściany i zwijają się do środka, gdzie rura zawraca w literę S.
-     Zwraca ścieżki: rura (od zasilania do powrotu), sciany (z przejściem) i strzalki. */
-  function slimak(X, Y, szer, wys, odstep, wejscie){
-    var m = Math.max(1, Math.round((wys / odstep - 5.6) / 4)), d = wys / (4 * m + 5.6);
-    var L = X + 1.3 * d, P = X + szer - 1.3 * d, D = Y + wys - 1.3 * d, G = D - (4 * m + 2) * d, start = Y - wejscie;
-    var tor = function(prz, ile){
-      var p = [[L + prz, start]];
-      for(var k = 0; k < ile; k++){
-        var o = 2 * k * d + prz;
-        p.push([L + o, D - o], [P - o, D - o], [P - o, G + o]);
-        if(k < ile - 1) p.push([L + o + 2 * d, G + o]);
-      }
-      return p;
-    };
-    var kol = L + (2 * m + 1) * d, rzad = G + (2 * m + 1) * d, srodek = (kol + P - 2 * m * d) / 2;
-    var zasilanie = tor(d, m).concat([[kol, rzad - 2 * d], [kol, rzad], [srodek, rzad]]);
-    var powrot = tor(0, m + 1).concat([[srodek, rzad - d]]);
-    var g = function(x, gora){
-      var y = start + wejscie * .45, s = Math.min(d * .42, 9), z = gora ? -1 : 1;
-      return "M" + [x - s, y - z * s * 1.3] + "L" + [x + s, y - z * s * 1.3] + "L" + [x, y + z * s * 1.5] + "Z";
-    };
-    return {
-      rura: zaokraglona(zasilanie.concat(powrot.reverse()), d * .4),
-      sciany: "M" + [L + 1.9 * d, Y] + "H" + (X + szer) + "V" + (Y + wys) + "H" + X + "V" + Y + "H" + (L - .9 * d),
-      strzalki: g(L + d, false) + g(L, true),
-      x: L, d: d
-    };
-  }
+  var slimak = window.PIQ.slimak; /* main.js */
   var suwak = $("#gMetry");
   if(suwak){
     var rys = $(".g-plan");

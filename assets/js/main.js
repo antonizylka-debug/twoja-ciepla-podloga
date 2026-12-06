@@ -25,7 +25,7 @@
       setOpen(!header.classList.contains("is-nav-open"));
     });
     nav.addEventListener("click", function(e){
-      if(e.target.tagName === "A"){ setOpen(false); }
+      if(e.target.closest("a")){ setOpen(false); }
     });
     document.addEventListener("click", function(e){
       if(header.classList.contains("is-nav-open") && !header.contains(e.target)){ setOpen(false); }
@@ -34,7 +34,7 @@
       if(e.key === "Escape"){ setOpen(false); }
     });
     window.addEventListener("resize", function(){
-      if(window.innerWidth > 1220){ setOpen(false); }
+      if(window.innerWidth > 1280){ setOpen(false); }
     });
   }
 
@@ -680,4 +680,143 @@
   window.addEventListener("scroll", popros, { passive: true });
   window.addEventListener("resize", popros);
   licz();
+})();
+
+/* Puste miejsca na zdjęcia i filmy (.miejsce) widać tylko na wersji testowej i na dysku.
+   Na podlogowkaiq.pl są ukryte, więc klient nigdy ich nie zobaczy. */
+if(/github\.io$|^localhost$|^$/.test(location.hostname)) document.documentElement.classList.add("wersja-testowa");
+
+/* Menu z rozwijanymi grupami: klik i klawiatura wszędzie, na komputerze także najechanie myszą. */
+(function(){
+  var grupy = Array.prototype.slice.call(document.querySelectorAll(".menu-grupa"));
+  if(!grupy.length) return;
+  var szeroko = window.matchMedia("(min-width:1281px) and (hover:hover)"), zegar;
+  function ustaw(g, otworz){
+    grupy.forEach(function(x){
+      var o = x === g && otworz;
+      x.classList.toggle("otwarta", o);
+      x.querySelector(".menu-btn").setAttribute("aria-expanded", String(o));
+    });
+  }
+  grupy.forEach(function(g){
+    var btn = g.querySelector(".menu-btn"), zMyszy = 0;
+    btn.addEventListener("click", function(){
+      clearTimeout(zegar);
+      /* klik tuż po najechaniu nie zamyka tego, co właśnie się otworzyło */
+      if(g.classList.contains("otwarta") && Date.now() - zMyszy < 400) return;
+      ustaw(g, !g.classList.contains("otwarta"));
+    });
+    g.addEventListener("pointerenter", function(e){
+      if(!szeroko.matches || e.pointerType !== "mouse") return;
+      clearTimeout(zegar);
+      zegar = setTimeout(function(){
+        if(!g.classList.contains("otwarta")){ zMyszy = Date.now(); ustaw(g, true); }
+      }, 90);
+    });
+    g.addEventListener("pointerleave", function(e){
+      if(!szeroko.matches || e.pointerType !== "mouse") return;
+      clearTimeout(zegar);
+      zegar = setTimeout(function(){ ustaw(null, false); }, 260);
+    });
+    g.addEventListener("focusout", function(e){
+      if(szeroko.matches && e.relatedTarget && !g.contains(e.relatedTarget)) ustaw(null, false);
+    });
+    g.addEventListener("click", function(e){ if(e.target.closest("a")) ustaw(null, false); });
+  });
+  document.addEventListener("click", function(e){ if(!e.target.closest(".menu-grupa")) ustaw(null, false); });
+  document.addEventListener("keydown", function(e){
+    if(e.key !== "Escape") return;
+    var o = document.querySelector(".menu-grupa.otwarta");
+    if(o){ ustaw(null, false); o.querySelector(".menu-btn").focus(); }
+  });
+})();
+
+/* Rysunek pętli: kalkulator (glowna.js) i tło niebieskiego bloku na końcu każdej strony. */
+window.PIQ = (function(){
+  function zaokraglona(p, r){
+    var k = function(z, q){
+      var l = Math.hypot(q[0] - z[0], q[1] - z[1]) || 1, m = Math.min(r, l / 2);
+      return [(z[0] + (q[0] - z[0]) / l * m).toFixed(1), (z[1] + (q[1] - z[1]) / l * m).toFixed(1)];
+    };
+    var j = function(q){ return q.map(function(n){ return +n.toFixed(1); }); };
+    var d = "M" + j(p[0]);
+    for(var i = 1; i < p.length - 1; i++) d += "L" + k(p[i], p[i - 1]) + "Q" + j(p[i]) + " " + k(p[i], p[i + 1]);
+    return d + "L" + j(p[p.length - 1]);
+  }
+  /* Układ ślimakowy wg wzoru od Antoniego (06.12.2026): zasilanie i powrót wchodzą obok siebie
+     przez jedno przejście, idą wzdłuż ściany i zwijają się do środka, gdzie rura zawraca w literę S.
+     Zwraca ścieżki: rura (od zasilania do powrotu), sciany (z przejściem) i strzalki. */
+  function slimak(X, Y, szer, wys, odstep, wejscie){
+    var m = Math.max(1, Math.round((wys / odstep - 5.6) / 4)), d = wys / (4 * m + 5.6);
+    var L = X + 1.3 * d, P = X + szer - 1.3 * d, D = Y + wys - 1.3 * d, G = D - (4 * m + 2) * d, start = Y - wejscie;
+    var tor = function(prz, ile){
+      var p = [[L + prz, start]];
+      for(var k = 0; k < ile; k++){
+        var o = 2 * k * d + prz;
+        p.push([L + o, D - o], [P - o, D - o], [P - o, G + o]);
+        if(k < ile - 1) p.push([L + o + 2 * d, G + o]);
+      }
+      return p;
+    };
+    var kol = L + (2 * m + 1) * d, rzad = G + (2 * m + 1) * d, srodek = (kol + P - 2 * m * d) / 2;
+    var zasilanie = tor(d, m).concat([[kol, rzad - 2 * d], [kol, rzad], [srodek, rzad]]);
+    var powrot = tor(0, m + 1).concat([[srodek, rzad - d]]);
+    var g = function(x, gora){
+      var y = start + wejscie * .45, s = Math.min(d * .42, 9), z = gora ? -1 : 1;
+      return "M" + [x - s, y - z * s * 1.3] + "L" + [x + s, y - z * s * 1.3] + "L" + [x, y + z * s * 1.5] + "Z";
+    };
+    return {
+      rura: zaokraglona(zasilanie.concat(powrot.reverse()), d * .4),
+      sciany: "M" + [L + 1.9 * d, Y] + "H" + (X + szer) + "V" + (Y + wys) + "H" + X + "V" + Y + "H" + (L - .9 * d),
+      strzalki: g(L + d, false) + g(L, true),
+      x: L, d: d
+    };
+  }
+
+  return { slimak: slimak };
+})();
+(function(){
+  Array.prototype.forEach.call(document.querySelectorAll(".g-koniec"), function(blok){
+    var svg = blok.querySelector("svg"), sciezka = svg && svg.querySelector("path"), bylo = "";
+    if(!sciezka) return;
+    function rysuj(){
+      var w = blok.clientWidth, h = blok.clientHeight, pion = h > w;
+      if(!w || !h || bylo === w + "x" + h) return;
+      bylo = w + "x" + h;
+      /* ślimak liczy się z krótszego boku; w wysokim bloku (telefon) zamieniamy osie */
+      var d = window.PIQ.slimak(0, 0, pion ? h : w, pion ? w : h, w < 600 ? 22 : 34, 40).rura;
+      if(pion) d = d.replace(/(-?[\d.]+),(-?[\d.]+)/g, "$2,$1");
+      svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+      sciezka.setAttribute("d", d);
+      sciezka.style.strokeWidth = w < 600 ? 7 : 12;
+    }
+    rysuj();
+    if("ResizeObserver" in window) new ResizeObserver(rysuj).observe(blok);
+    else window.addEventListener("resize", rysuj);
+  });
+})();
+
+/* Filmy w ramce telefonu: bez dźwięku, grają tylko wtedy, gdy je widać. */
+(function(){
+  var bezRuchu = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Array.prototype.forEach.call(document.querySelectorAll(".g-telefon"), function(ramka){
+    var film = ramka.querySelector("video"), przycisk = ramka.querySelector("button"), recznie = bezRuchu;
+    if(!film || !przycisk) return;
+    function opisz(){
+      przycisk.setAttribute("aria-label", film.paused ? "Odtwórz film" : "Zatrzymaj film");
+      przycisk.classList.toggle("gra", !film.paused);
+    }
+    function graj(){ var p = film.play(); if(p && p.catch) p.catch(function(){}); }
+    film.addEventListener("play", opisz);
+    film.addEventListener("pause", opisz);
+    przycisk.addEventListener("click", function(){
+      recznie = !film.paused;
+      if(film.paused) graj(); else film.pause();
+    });
+    if("IntersectionObserver" in window) new IntersectionObserver(function(w){
+      var widac = w[w.length - 1].isIntersecting;
+      if(widac && !recznie) graj(); else if(!widac) film.pause();
+    }, { threshold:.35 }).observe(film);
+    opisz();
+  });
 })();

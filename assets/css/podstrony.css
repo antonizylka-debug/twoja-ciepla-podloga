@@ -1,0 +1,136 @@
+/* ==========================================================================
+   PODSTRONY (v9, 06.12.2026): ten sam język co strona główna. Ładowane
+   wszędzie poza index. Zdjęcia i filmy zawsze w całości, bez kadrowania.
+   ========================================================================== */
+.podstrona .section{ padding:104px 0; }
+.podstrona .section-alt{ background:none; }
+.podstrona .section-head{ margin-bottom:48px; }
+.podstrona h2{ text-wrap:balance; }
+.podstrona #kontakt{ padding:0 0 88px; }
+.podstrona .g-koniec h2{ max-width:20ch; font-size:clamp(2.1rem, 4.2vw, 3.4rem); line-height:1.07; }
+
+/* pierwszy ekran: tekst i zdjęcie albo film */
+.podstrona .hero:not(.hero-foto) h1{ font-size:clamp(2.1rem, 3.7vw, 3.3rem); line-height:1.07; letter-spacing:-.035em; }
+.podstrona .p-hero > .container{ display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr); gap:64px; align-items:center; }
+.p-hero-media{ display:grid; justify-items:center; min-width:0; }
+.p-hero .g-telefon{ width:290px; margin:0; }
+.p-foto{ width:100%; margin:0; }
+.p-foto img{ display:block; width:100%; height:auto; border-radius:28px; }
+.p-foto.pion{ max-width:400px; margin-inline:auto; }
+.p-hero .p-foto.pion{ max-width:370px; }
+.p-foto figcaption{ margin-top:12px; font-size:.95rem; line-height:1.45; color:var(--ink-faint); }
+
+/* usługi: wstęp z listą */
+.podstrona .intro-list{ margin:0; padding:14px 32px; border:0; border-radius:28px; background:var(--accent-tint); }
+.podstrona .intro-list li{ padding:17px 0; border-color:rgba(13,90,249,.16); }
+.podstrona .intro-list li:last-child{ border:0; }
+.podstrona .info-note{ background:none; border-radius:0; border-top:1px solid var(--line-strong); padding:24px 0 0; }
+
+/* trzy powody na niebieskim */
+.p-trzy-sekcja.section{ padding-top:0; }
+.p-trzy{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:40px; padding:60px 56px; }
+.p-trzy li{ padding-top:22px; border-top:1px solid rgba(255,255,255,.4); }
+.p-trzy h3{ margin-bottom:12px; font-size:1.65rem; font-weight:800; line-height:1.15; letter-spacing:-.03em; }
+.p-trzy p{ margin:0; }
+
+/* kroki na ciemnym */
+.p-noc.section{ background:#0B1430; }
+.p-noc h2, .p-noc .step h3{ color:#fff; }
+.p-noc .step h3{ font-size:1.4rem; }
+.p-noc .step p{ color:#B9C4DC; }
+.podstrona .p-noc .step{ border-top:3px solid #35A936; background:none; }
+.p-noc .step-num{ color:#8BEA86; }
+
+/* materiały z budowy */
+.p-pas{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:28px; }
+.p-pas > .p-foto, .p-pas > .miejsce-zdjecie{ flex:1 1 300px; width:auto; max-width:560px; }
+.p-pas > .g-telefon, .p-pas > .miejsce-film{ flex:0 0 270px; width:270px; margin:0; }
+.p-media{ display:grid; gap:24px; align-items:center; }
+.p-media .p-foto img{ border-radius:24px; }
+.p-media .g-telefon{ width:min(270px, 100%); margin:0 auto; }
+.p-media:not(:has(.p-foto, .g-telefon)){ display:none; }
+.wersja-testowa .p-media{ display:grid !important; }
+.wersja-testowa .p-media.dwa{ grid-template-columns:1fr 1fr; }
+.p-media.dwa:has(> .p-foto ~ .p-foto){ grid-template-columns:1fr 1fr; }
+
+/* wycena i nawiązanie */
+.podstrona .quote-card{ border:0; background:var(--accent-tint); border-radius:32px; }
+.podstrona .quote-card .price-list, .podstrona .quote-card .price-list li{ border-color:rgba(13,90,249,.16); }
+.podstrona .compendium-banner{ background:var(--accent-mocny); border-radius:32px; padding:48px 52px; }
+.podstrona .compendium-banner :is(h2, p){ color:#fff; }
+.podstrona .compendium-banner .btn{ background:#fff; border-color:#fff; color:var(--accent-dark); }
+.podstrona .compendium-banner .btn:hover{ background:var(--ink); border-color:var(--ink); color:#fff; }
+
+/* artykuły */
+.podstrona .kb-article{ gap:52px; }
+.podstrona .kb-article .kb-section + .kb-section{ margin-top:0; }
+.podstrona .kb-section p, .podstrona .kb-section li{ font-size:1.08rem; line-height:1.7; }
+.podstrona .kb-section h2{ letter-spacing:-.03em; line-height:1.12; }
+.podstrona .kontakt-blok.kontakt-side{ border:0; border-radius:28px; background:var(--accent); }
+.podstrona .kontakt-side p{ color:#fff; }
+.podstrona .kontakt-side .kontakt-cta{ background:#fff; border-color:#fff; color:var(--accent-dark); }
+.podstrona .kontakt-side .kontakt-cta:hover{ background:var(--ink); border-color:var(--ink); color:#fff; }
+.podstrona .faq-list{ display:grid; gap:10px; border:0; }
+.podstrona .faq-item, .podstrona .faq-item:not([open]), .podstrona .faq-item[open]{ border:0; border-radius:22px; background:var(--accent-tint); }
+.podstrona .faq-q{ padding:20px 26px; }
+.podstrona .faq-a{ padding:0 26px 22px; }
+.podstrona .powiazane{ display:grid; gap:10px; border:0; }
+.podstrona .powiazane a{ display:flex; justify-content:space-between; gap:20px; padding:20px 26px; border:0; border-radius:20px; background:var(--accent-tint); transition:background-color .2s; }
+.podstrona .powiazane a:hover{ background:#DDE8FF; }
+
+/* spis poradników: zdjęcie na dole karty, w swoich proporcjach */
+.podstrona .poradnik-lista{ gap:18px; }
+.podstrona .poradnik-lista .card{ padding:30px; border:0; border-radius:26px; background:var(--accent-tint); overflow:hidden; transition:transform .35s var(--ease), background-color .25s; }
+.podstrona .poradnik-lista .card:hover{ transform:translateY(-5px); background:#DDE8FF; }
+.podstrona .poradnik-lista .z-foto{ padding-bottom:0; }
+.podstrona .poradnik-card p{ flex:none; }
+.podstrona .poradnik-more{ margin:0 0 24px; color:var(--accent-dark); }
+.podstrona .poradnik-card img{ width:calc(100% + 60px); max-width:none; height:auto; margin:auto -30px 0; }
+
+@media (min-width:981px){
+  .podstrona .poradnik-lista{ grid-template-columns:repeat(6, minmax(0,1fr)); }
+  .podstrona .poradnik-card{ grid-column:span 2; }
+  .podstrona .poradnik-card:nth-child(-n+2){ grid-column:span 3; }
+  .podstrona .poradnik-card:nth-child(-n+2) h2{ font-size:1.65rem; }
+}
+
+.p-kalk.section{ padding:24px 0 0; }
+
+@media (max-width:980px){
+  .podstrona .section{ padding:76px 0; }
+  .podstrona .p-hero > .container{ grid-template-columns:minmax(0,1fr); gap:40px; }
+  .p-hero-media{ justify-items:start; }
+  .p-hero .p-foto:not(.pion){ max-width:640px; }
+  .p-hero .p-foto.pion, .p-hero .g-telefon{ margin:0; }
+  .p-trzy{ grid-template-columns:1fr; gap:26px; padding:44px 36px; }
+}
+@media (min-width:761px) and (max-width:980px){
+  .podstrona .p-hero:has(.pion, .g-telefon) > .container{ grid-template-columns:minmax(0,1fr) 270px; }
+}
+@media (max-width:980px){ .podstrona .wpis-aside{ display:none; } } /* zaraz pod tekstem jest blok z telefonem */
+@media (max-width:760px){
+  .podstrona .section{ padding:56px 0; }
+  .podstrona .section-head{ margin-bottom:28px; }
+  .podstrona #kontakt{ padding:0 0 56px; }
+  .podstrona .hero:not(.hero-foto) h1{ font-size:clamp(1.8rem, 7.6vw, 2.4rem); }
+  .podstrona .p-hero > .container{ gap:30px; }
+  .p-hero-media{ justify-items:center; }
+  .p-hero .btn-ghost:is([href="poradnik.html"], [href="index.html"]){ display:none; }
+  .p-hero .g-telefon{ width:min(250px, 78%); }
+  .p-foto img, .p-media .p-foto img{ border-radius:20px; }
+  .p-hero .p-foto.pion{ max-width:300px; }
+  .podstrona .intro-list{ padding:8px 22px; border-radius:22px; }
+  .p-trzy{ padding:32px 24px; }
+  .p-trzy h3{ font-size:1.4rem; }
+  .podstrona .compendium-banner{ padding:32px 24px; border-radius:26px; }
+  .podstrona .kb-article{ gap:40px; }
+  .podstrona .kb-section p, .podstrona .kb-section li{ font-size:1.03rem; }
+  .wersja-testowa .p-media.dwa, .p-media.dwa:has(> .p-foto ~ .p-foto){ grid-template-columns:1fr; }
+  .p-pas > .p-foto, .p-pas > .miejsce-zdjecie{ flex-basis:100%; }
+  .podstrona .faq-q, .podstrona .powiazane a{ padding:18px 20px; }
+  .podstrona .faq-a{ padding:0 20px 20px; }
+  .podstrona .poradnik-lista .card{ padding:24px; }
+  .podstrona .poradnik-lista .z-foto{ padding-bottom:0; }
+  .podstrona .poradnik-card img{ width:calc(100% + 48px); margin-inline:-24px; }
+  .p-kalk.section{ padding-top:8px; }
+}

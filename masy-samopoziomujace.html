@@ -20,7 +20,8 @@
 <meta property="og:site_name" content="Podłogówka IQ">
 
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=2026120612">
+<link rel="stylesheet" href="assets/css/style.css?v=2026120613">
+<link rel="stylesheet" href="assets/css/podstrony.css?v=2026120613">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,7 +51,7 @@
 
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
 </head>
-<body>
+<body class="podstrona">
 <a class="skip-link" href="#tresc">Przejdź do treści</a>
 <div class="topbar">
   <div class="container">
@@ -67,14 +68,43 @@
     </a>
 
     <nav class="main-nav" aria-label="Nawigacja główna" id="main-nav">
+      <div class="menu-grupa">
+        <button type="button" class="menu-btn tu" aria-expanded="false" aria-controls="menu-uslugi">Usługi<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
+        <div class="menu-panel" id="menu-uslugi">
+          <div class="menu-linki">
+            <a href="index.html#czym-jest"><b>Frezowanie pod podłogówkę</b><span>Rowki w Twojej wylewce, bez skuwania</span></a>
+            <a href="poradnik-frezowanie-czy-tradycyjna-podlogowka.html"><b>Tradycyjna podłogówka</b><span>Rury na płytach, zanim powstanie wylewka</span></a>
+            <a href="czy-frezowane-ogrzewanie-podlogowe-sprawdzi-sie-w-bloku.html"><b>Podłogówka w bloku</b><span>Bez podnoszenia podłogi</span></a>
+            <a href="ogrzewanie-podlogowe-w-remoncie-bez-kucia.html"><b>Remont i stary dom</b><span>Ogrzewanie w istniejącej posadzce</span></a>
+            <a href="automatyka.html"><b>Automatyka</b><span>Termostaty i sterowniki TECH</span></a>
+            <a href="usuwanie-kleju.html"><b>Usuwanie kleju</b><span>Szlifowanie z odciągiem pyłu</span></a>
+            <a href="masy-samopoziomujace.html" aria-current="page"><b>Masy samopoziomujące</b><span>Równe podłoże pod nową podłogę</span></a>
+            <a href="index.html#uslugi"><b>Kotłownie i wod-kan</b><span>Montaż i modernizacja w domach</span></a>
+          </div>
+          <a class="menu-karta" href="index.html#analiza"><b>Nie wiesz, co wybrać?</b><span>Podaj miejscowość i metraż, dodaj zdjęcia posadzki. Powiemy, co się u Ciebie sprawdzi.</span><i>Zapytaj o wycenę →</i></a>
+        </div>
+      </div>
       <a href="index.html#cennik">Cennik</a>
       <a href="index.html#realizacje">Realizacje</a>
-      <a href="automatyka.html">Automatyka</a>
-      <a href="usuwanie-kleju.html">Usuwanie kleju</a>
-      <a href="masy-samopoziomujace.html" aria-current="page">Masy samopoziomujące</a>
-      <a href="narzedzia.html">Narzędzia</a>
-      <a href="poradnik.html">Poradnik</a>
-      <a href="kompendium-wiedzy.html">Wiedza</a>
+      <a href="index.html#proces">Jak pracujemy</a>
+      <div class="menu-grupa">
+        <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu-wiedza">Wiedza<svg viewBox="0 0 12 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 1.5 6 6.5 11 1.5"/></svg></button>
+        <div class="menu-panel" id="menu-wiedza">
+          <div class="menu-linki">
+            <a href="poradnik.html"><b>Wszystkie poradniki</b><span>Koszty, podłogi, temperatura, usterki</span></a>
+            <a href="kompendium-wiedzy.html"><b>Kompendium wiedzy</b><span>Całe frezowanie w jednym miejscu</span></a>
+            <a href="narzedzia.html"><b>Narzędzia</b><span>Porównywarka, harmonogram, konfigurator</span></a>
+            <a href="czy-frezowanie-pod-ogrzewanie-podlogowe-jest-dobre-wady-i-zalety.html"><b>Wady i zalety frezowania</b><span>Kiedy warto, a kiedy nie</span></a>
+            <a href="czy-frezowanie-mozna-wykonac-w-wylewce.html"><b>Czy Twoja wylewka się nadaje</b><span>Grubość, rodzaj i stan posadzki</span></a>
+            <a href="frezowanie-pod-ogrzewanie-podlogowe-cena.html"><b>Ile kosztuje frezowanie</b><span>Stawka i co zmienia cenę</span></a>
+            <a href="poradnik-jaka-podloga-na-ogrzewanie-podlogowe.html"><b>Jaka podłoga na ogrzewanie</b><span>Płytki, winyl, panele, deska</span></a>
+            <a href="index.html#faq"><b>Częste pytania</b><span>Krótkie odpowiedzi</span></a>
+          </div>
+          <a class="menu-karta" href="narzedzia.html"><b>Policz to sam</b><span>Porównaj frezowanie z tradycyjną podłogówką i sprawdź, ile dni potrwają prace.</span><i>Otwórz narzędzia →</i></a>
+        </div>
+      </div>
+      <a href="index.html#dlaczego-my">O firmie</a>
+      <a href="index.html#kontakt">Kontakt</a>
       <div class="mobile-only">
         <a href="tel:+48795737509" class="phone-link">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -104,9 +134,9 @@
 <main id="tresc" tabindex="-1">
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero p-hero">
     <div class="container">
-      <div class="hero-copy" style="max-width:720px">
+      <div class="hero-copy">
         <span class="eyebrow on-dark">Masy samopoziomujące</span>
         <h1>Masy samopoziomujące: równa posadzka pod nową podłogę</h1>
         <p class="lede">Krzywa wylewka, ślady po starej podłodze, garby i ubytki. Wylewamy masę samopoziomującą, która sama się rozlewa i daje gładkie, równe podłoże pod płytki, panele, winyl czy deskę.</p>
@@ -115,6 +145,7 @@
           <a href="index.html" class="btn btn-ghost">← Frezowanie ogrzewania</a>
         </div>
       </div>
+      <div class="p-hero-media"><figure class="p-foto pion"><img width="960" height="1280" src="assets/img/male/wylewka-samopoziomujaca.webp" alt="Świeżo wylana wylewka samopoziomująca w pokoju na poddaszu" fetchpriority="high"><figcaption>Masa wylana w pokoju na poddaszu</figcaption></figure></div>
     </div>
   </section>
 
@@ -122,7 +153,6 @@
   <section class="section">
     <div class="container intro-grid">
       <div>
-        <span class="eyebrow">Kiedy to potrzebne</span>
         <h2>Nowa podłoga jest tak równa, jak podłoże pod nią</h2>
         <p>Panele na nierównym podłożu uginają się i stukają, winyl odwzorowuje każdą nierówność, a duże płytki trudno położyć bez klawiszowania. Masa samopoziomująca wyrównuje posadzkę cienką warstwą: rozlewa się sama, a my prowadzimy ją tak, żeby wyszła gładka powierzchnia w całym pomieszczeniu.</p>
         <p>Wykonujemy to razem z frezowaniem pod ogrzewanie podłogowe i usuwaniem starego kleju. Jedna ekipa przygotowuje podłoże od początku do końca, więc nie musisz szukać kolejnego wykonawcy.</p>
@@ -142,33 +172,20 @@
   </section>
 
   <!-- FEATURES -->
-  <section class="section section-alt">
+  <section class="section p-trzy-sekcja">
     <div class="container">
-      <div class="grid-3">
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
-          <h3>Równo pod każdą okładzinę</h3>
-          <p>Gładka, wypoziomowana powierzchnia to warunek, żeby płytki, panele i winyl leżały równo i nie pracowały.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-          <h3>Szybciej niż nowa wylewka</h3>
-          <p>Cienka warstwa masy zamiast skuwania i wylewania posadzki od nowa. Mniej materiału, mniej czekania.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2.5 20c0-3.4 2.9-5.6 6.5-5.6s6.5 2.2 6.5 5.6M15.5 14.6c3 .1 5.5 1.9 5.5 4.9"/></svg></div>
-          <h3>Jedna ekipa od A do Z</h3>
-          <p>Usuwanie kleju, frezowanie, ogrzewanie podłogowe i masa samopoziomująca. Wszystko robią te same osoby.</p>
-        </div>
-      </div>
+      <ul class="g-blok p-trzy">
+          <li><h3>Równo pod każdą okładzinę</h3><p>Gładka, wypoziomowana powierzchnia to warunek, żeby płytki, panele i winyl leżały równo i nie pracowały.</p></li>
+          <li><h3>Szybciej niż nowa wylewka</h3><p>Cienka warstwa masy zamiast skuwania i wylewania posadzki od nowa. Mniej materiału, mniej czekania.</p></li>
+          <li><h3>Jedna ekipa od A do Z</h3><p>Usuwanie kleju, frezowanie, ogrzewanie podłogowe i masa samopoziomująca. Wszystko robią te same osoby.</p></li>
+      </ul>
     </div>
   </section>
 
   <!-- PROCESS -->
-  <section class="section">
+  <section class="section p-noc">
     <div class="container">
       <div class="section-head">
-        <span class="eyebrow">Jak to wygląda u klienta</span>
         <h2>Cztery kroki do równej posadzki</h2>
       </div>
       <div class="steps">
@@ -196,20 +213,15 @@
     </div>
   </section>
 
-  <!-- VIDEO -->
-  <section class="section section-alt">
+  <!-- Z BUDOWY -->
+  <section class="section">
     <div class="container">
-      <div class="section-head center">
-        <span class="eyebrow">Z naszej realizacji</span>
-        <h2>Tak wygląda posadzka po wylaniu masy</h2>
+      <div class="section-head"><h2>Tak wygląda posadzka po wylaniu masy</h2></div>
+      <div class="p-pas">
+            <div class="g-telefon"><video muted loop playsinline preload="none" width="360" height="640" poster="assets/img/video/iq/wylewka-samopoziomujaca.jpg" src="assets/img/video/iq/wylewka-samopoziomujaca-sd.mp4" aria-label="Gładka posadzka po wylaniu masy samopoziomującej"></video><button type="button" aria-label="Odtwórz film"><svg class="start" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><svg class="pauza" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button></div>
+            <!-- MIEJSCE 8: zdjecie --><div class="miejsce miejsce-zdjecie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13" r="4"/></svg><b>Miejsce na zdjęcie nr 8</b><span>Krzywa posadzka przed wylaniem</span></div>
+            <!-- MIEJSCE 9: film --><div class="miejsce miejsce-film"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><b>Miejsce na film nr 9</b><span>Wylewanie i prowadzenie masy</span></div>
       </div>
-      <figure class="film" style="max-width:360px;margin:0 auto">
-        <video controls playsinline preload="none" width="720" height="1280" poster="assets/img/video/iq/wylewka-samopoziomujaca.jpg" style="width:100%;height:auto;border-radius:12px">
-          <source src="assets/img/video/iq/wylewka-samopoziomujaca.mp4" type='video/mp4; codecs="av01.0.05M.08, mp4a.40.2"'>
-          <source src="assets/img/video/iq/wylewka-samopoziomujaca-sd.mp4" type="video/mp4">
-        </video>
-        <figcaption>Gładka posadzka po wylaniu masy samopoziomującej</figcaption>
-      </figure>
     </div>
   </section>
 
@@ -217,7 +229,6 @@
   <section class="section" id="cennik">
     <div class="container">
       <div class="section-head center">
-        <span class="eyebrow">Wycena</span>
         <h2>Ile kosztuje wylanie masy samopoziomującej</h2>
         <p class="lede" style="margin-inline:auto">Cena zależy od metrażu, stanu podłoża i grubości warstwy, czyli od tego, jak bardzo krzywa jest posadzka. Po zdjęciach powiemy, ile to będzie kosztować u Ciebie.</p>
       </div>
@@ -237,7 +248,6 @@
     <div class="container">
       <div class="compendium-banner">
         <div class="txt">
-          <span class="eyebrow">Kompleksowo</span>
           <h2>Ogrzewanie podłogowe i równa posadzka od jednej ekipy</h2>
           <p>Frezujemy rowki pod rury w istniejącej wylewce, bez kucia i bez podnoszenia poziomu podłogi, a potem przygotowujemy podłoże pod nową okładzinę.</p>
         </div>
@@ -249,52 +259,19 @@
   <!-- FINAL CTA -->
   <section class="section" id="kontakt">
     <div class="container">
-      <div class="cta-block">
-        <span class="eyebrow on-dark">Bezpłatna wycena</span>
+      <div class="g-blok g-koniec">
+        <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M59.5,-46L59.5,444.4Q59.5,456.5 71.6,456.5L1128.4,456.5Q1140.5,456.5 1140.5,444.4L1140.5,105.8Q1140.5,93.8 1128.4,93.8L132.1,93.8Q120,93.8 120.0,105.8L120.0,383.9Q120,396 132.1,396.0L1067.9,396.0Q1080,396 1080.0,383.9L1080.0,166.3Q1080,154.2 1067.9,154.2L192.5,154.2Q180.4,154.2 180.4,166.3L180.4,323.5Q180.4,335.6 192.5,335.6L1007.5,335.6Q1019.6,335.6 1019.6,323.5L1019.6,226.8Q1019.6,214.7 1007.5,214.7L253.0,214.7Q240.9,214.7 240.9,226.8L240.9,263.0Q240.9,275.1 253.0,275.1L603.0,275.1Q615.1,275.1 615.1,263.0L615.1,257.0Q615.1,244.9 627.2,244.9L977.3,244.9Q989.3,244.9 989.3,257.0L989.3,293.3Q989.3,305.3 977.3,305.3L222.7,305.3Q210.7,305.3 210.7,293.3L210.7,196.5Q210.7,184.4 222.7,184.4L1037.7,184.4Q1049.8,184.4 1049.8,196.5L1049.8,353.7Q1049.8,365.8 1037.7,365.8L162.3,365.8Q150.2,365.8 150.2,353.7L150.2,136.1Q150.2,124 162.3,124.0L1098.2,124.0Q1110.3,124 1110.3,136.1L1110.3,414.2Q1110.3,426.3 1098.2,426.3L101.8,426.3Q89.7,426.3 89.7,414.2L89.7,75.6Q89.7,63.5 101.8,63.5L1158.6,63.5Q1170.7,63.5 1170.7,75.6L1170.7,474.6Q1170.7,486.7 1158.6,486.7L41.4,486.7Q29.3,486.7 29.3,474.6L29.3,-46"/></svg>
         <h2>Wyślij zdjęcia i wycenimy wylanie masy</h2>
         <p>Kilka zdjęć podłogi i metraż wystarczą, żeby przygotować orientacyjną wycenę. Działamy na terenie całej Polski.</p>
-        <div class="cta-actions">
-          <a href="tel:+48795737509" class="btn btn-primary">Zadzwoń: 795 737 509</a>
-          <a href="sms:+48795737509" class="btn btn-ghost">Wyślij SMS</a>
-        </div>
-        <div class="cta-contact">
-          <span>Przemysław Żyłka</span>
-          <a href="tel:+48795737509">795 737 509</a>
-        </div>
+        <div class="g-koniec-akcje"><a href="tel:+48795737509" class="btn btn-light">Zadzwoń: 795 737 509</a>
+          <a href="sms:+48795737509" class="btn btn-tel">Wyślij SMS</a></div>
+        <p class="male">Przemysław Żyłka, Podłogówka IQ</p>
       </div>
     </div>
   </section>
 
 </main>
 
-
-<section class="section kontakt-pas">
-  <div class="container">
-    <div class="kontakt-blok">
-      <div class="kontakt-kol">
-        <h2>Kontakt z nami</h2>
-        <ul class="kontakt-lista">
-          <li>
-            <span class="kontakt-ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/></svg></span>
-            <span>Przemysław Żyłka</span>
-          </li>
-          <li>
-            <span class="kontakt-ikona"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
-            <a href="tel:+48795737509">795 737 509</a>
-          </li>
-        </ul>
-        <a href="index.html#analiza" class="btn btn-light btn-sm kontakt-cta">Zamów bezpłatną wycenę</a>
-      </div>
-
-      <div class="kontakt-kol">
-        <h2>O nas</h2>
-        <p>Specjalizujemy się we frezowaniu posadzek pod ogrzewanie podłogowe oraz w montażu ogrzewania podłogowego. Robimy to bez skuwania wylewki i bez podnoszenia poziomu podłogi, a powierzchnię do 100 m² jesteśmy w stanie sfrezować w jeden dzień.</p>
-        <p>Bierzemy na siebie całość: projekt rozkładu pętli, frezowanie, ułożenie rur, podłączenie do źródła ciepła i próbę szczelności.</p>
-        <p class="kontakt-mocne">Nasze usługi świadczymy na terenie całej Polski.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <footer class="site-footer">
   <div class="container">
@@ -306,30 +283,45 @@
         <p>Frezujemy posadzki pod ogrzewanie podłogowe i montujemy instalację w domach oraz mieszkaniach w całej Polsce.</p>
       </div>
       <div class="footer-col">
-        <h3>Nawigacja</h3>
-        <a href="index.html#proces">Jak pracujemy</a>
-        <a href="index.html#cennik">Cennik</a>
-        <a href="index.html#realizacje">Realizacje</a>
-        <a href="index.html#dlaczego-my">O firmie</a>
+        <h3>Usługi</h3>
+        <a href="index.html#czym-jest">Frezowanie pod podłogówkę</a>
+        <a href="poradnik-frezowanie-czy-tradycyjna-podlogowka.html">Tradycyjna podłogówka</a>
+        <a href="czy-frezowane-ogrzewanie-podlogowe-sprawdzi-sie-w-bloku.html">Podłogówka w bloku</a>
+        <a href="ogrzewanie-podlogowe-w-remoncie-bez-kucia.html">Remont i stary dom</a>
         <a href="automatyka.html">Automatyka</a>
         <a href="usuwanie-kleju.html">Usuwanie kleju</a>
         <a href="masy-samopoziomujace.html">Masy samopoziomujące</a>
-        <a href="poradnik.html">Poradnik</a>
-        <a href="kompendium-wiedzy.html">Kompendium wiedzy</a>
-        <a href="ogrzewanie-podlogowe-lodz-lodzkie.html">Łódź i łódzkie</a>
+        <a href="index.html#uslugi">Kotłownie i wod-kan</a>
       </div>
       <div class="footer-col">
-        <h3>Dane firmy</h3>
+        <h3>Wiedza</h3>
+        <a href="poradnik.html">Wszystkie poradniki</a>
+        <a href="kompendium-wiedzy.html">Kompendium wiedzy</a>
+        <a href="narzedzia.html">Narzędzia</a>
+        <a href="czy-frezowanie-pod-ogrzewanie-podlogowe-jest-dobre-wady-i-zalety.html">Wady i zalety frezowania</a>
+        <a href="czy-frezowanie-mozna-wykonac-w-wylewce.html">Czy Twoja wylewka się nadaje</a>
+        <a href="frezowanie-pod-ogrzewanie-podlogowe-cena.html">Ile kosztuje frezowanie</a>
+        <a href="poradnik-jaka-podloga-na-ogrzewanie-podlogowe.html">Jaka podłoga na ogrzewanie</a>
+        <a href="index.html#faq">Częste pytania</a>
+      </div>
+      <div class="footer-col">
+        <h3>Firma</h3>
+        <a href="index.html#cennik">Cennik</a>
+        <a href="index.html#realizacje">Realizacje</a>
+        <a href="index.html#proces">Jak pracujemy</a>
+        <a href="index.html#dlaczego-my">O firmie</a>
+        <a href="ogrzewanie-podlogowe-lodz-lodzkie.html">Łódź i łódzkie</a>
+        <a href="index.html#analiza">Bezpłatna wycena</a>
+      </div>
+      <div class="footer-col footer-kontakt">
+        <h3>Kontakt</h3>
+        <a href="tel:+48795737509">795 737 509</a>
+        <a href="https://www.facebook.com/profile.php?id=61551020901918" target="_blank" rel="noopener">Facebook</a>
         <span>Podłogówka IQ</span>
         <span>Przemysław Żyłka</span>
         <span>Luboszewy 46</span>
         <span>97-217 Lubochnia</span>
         <span>NIP 7732194846</span>
-      </div>
-      <div class="footer-col">
-        <h3>Kontakt</h3>
-        <a href="tel:+48795737509">795 737 509</a>
-        <a href="https://www.facebook.com/profile.php?id=61551020901918" target="_blank" rel="noopener">Facebook</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -340,6 +332,18 @@
   </div>
 </footer>
 
-<script src="assets/js/main.js?v=2026120612"></script>
+<div class="pasek-mobilny">
+  <a href="tel:+48795737509" class="pasek-tel">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    Zadzwoń
+  </a>
+  <a href="index.html#analiza" class="pasek-wycena">Zapytaj o wycenę</a>
+</div>
+
+<button type="button" class="do-gory" id="doGory" aria-label="Wróć na górę">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<script src="assets/js/main.js?v=2026120613"></script>
 </body>
 </html>
