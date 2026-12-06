@@ -1600,7 +1600,6 @@ body:has(.hero-home) .topbar .container > :first-child{ visibility:hidden; } /* 
 
 /* pierwszy ekran */
 .btn-primary{ box-shadow:none; }
-.btn-primary::after{ content:none; }
 .btn, .pasek-mobilny a, .nav-toggle{ border-radius:10px; }
 .hero:not(.hero-foto) .eyebrow{ display:block; padding:0; border-radius:0; background:none; font-size:1rem; }
 .hero:not(.hero-foto) .eyebrow::before{ content:none; }
@@ -1688,3 +1687,15 @@ body:has(.hero-home) .topbar .container > :first-child{ visibility:hidden; } /* 
 @media (max-width:1279px){ .hero-foto-karta{ margin-right:20px; } }
 @media (max-width:980px){ .hero-foto-karta{ margin:44px 48px 36px; } }
 @media (max-width:760px){ .hero-foto-karta{ margin:16px 12px 18px; } }
+
+/* przejścia między sekcjami: rura układa się w rowku razem z przewijaniem (--postep ustawia main.js) */
+.przejscie{ height:clamp(84px, 9.7vw, 140px); margin-bottom:-1px; overflow:hidden; }
+.przejscie svg{ display:block; width:100%; height:100%; }
+.przejscie-lustro svg{ transform:scaleX(-1); }
+.przejscie .tlo{ fill:var(--bg-alt); }
+.przejscie .rowek{ stroke:#CDD5E1; stroke-width:14; }
+.przejscie .rura{ stroke:#35A936; stroke-width:9; }
+.przejscie .rura-blask{ stroke:#7FD67C; stroke-width:2; }
+.przejscie .rura, .przejscie .rura-blask{ stroke-dasharray:1 1; stroke-dashoffset:calc(1 - var(--postep, 1)); }
+.przejscie + .section{ padding-top:64px; }
+@media (max-width:760px){ .przejscie + .section{ padding-top:40px; } }

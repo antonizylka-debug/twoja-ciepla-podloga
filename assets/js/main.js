@@ -644,3 +644,23 @@
     io.observe(el);
   });
 })();
+
+/* Rura między sekcjami: im dalej przewiniesz, tym więcej jej leży w rowku.
+   Bez skryptu albo przy wyłączonych animacjach od razu leży cała. */
+(function(){
+  var paski = document.querySelectorAll(".przejscie");
+  if(!paski.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var czeka = false;
+  function licz(){
+    czeka = false;
+    var h = window.innerHeight;
+    paski.forEach(function(el){
+      var p = (h * .95 - el.getBoundingClientRect().top) / (h * .6);
+      el.style.setProperty("--postep", Math.max(0, Math.min(1, p)).toFixed(3));
+    });
+  }
+  function popros(){ if(!czeka){ czeka = true; requestAnimationFrame(licz); } }
+  window.addEventListener("scroll", popros, { passive: true });
+  window.addEventListener("resize", popros);
+  licz();
+})();
