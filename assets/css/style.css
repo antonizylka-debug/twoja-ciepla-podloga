@@ -1708,3 +1708,9 @@ body:has(.hero-home) .topbar .container > :first-child{ visibility:hidden; } /* 
 .naglowek-obraz figcaption{ margin-top:8px; font-size:.86rem; color:var(--ink-faint); text-align:right; }
 #analiza .naglowek-z-obrazem, #analiza .naglowek-z-obrazem :is(h2, .lede){ margin-left:0; text-align:left; }
 @media (max-width:760px){ .naglowek-z-obrazem{ grid-template-columns:minmax(0,1fr); gap:24px; } }
+
+/* obraz na początku poradnika */
+.wpis-obraz{ margin:0 0 48px; }
+.wpis-obraz img{ display:block; width:100%; height:auto; border-radius:12px; }
+.wpis-obraz figcaption{ margin-top:8px; font-size:.9rem; color:var(--ink-faint); }
+@media (max-width:760px){ .wpis-obraz{ margin-bottom:32px; } }
