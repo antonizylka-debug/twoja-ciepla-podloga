@@ -664,3 +664,20 @@
   window.addEventListener("resize", popros);
   licz();
 })();
+
+/* "Jak pracujemy": rura schodzi wzdłuż kroków, a numer zapala się, gdy do niego dojdzie. */
+(function(){
+  var os = document.querySelector(".proces-os");
+  if(!os || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var kroki = os.querySelectorAll(".step"), czeka = false;
+  function licz(){
+    czeka = false;
+    var r = os.getBoundingClientRect(), linia = window.innerHeight * .68;
+    os.style.setProperty("--postep", Math.max(0, Math.min(1, (linia - r.top) / r.height)).toFixed(3));
+    kroki.forEach(function(k){ k.classList.toggle("zgaszony", r.top + k.offsetTop > linia); });
+  }
+  function popros(){ if(!czeka){ czeka = true; requestAnimationFrame(licz); } }
+  window.addEventListener("scroll", popros, { passive: true });
+  window.addEventListener("resize", popros);
+  licz();
+})();
