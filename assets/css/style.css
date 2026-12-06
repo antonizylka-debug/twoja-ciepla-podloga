@@ -1724,3 +1724,6 @@ body:has(.hero-home) .topbar .container > :first-child{ visibility:hidden; } /* 
   .uslugi-lista li.ul-szeroka:nth-child(n) .ul-opis{ grid-column:2; grid-row:3; }
   .uslugi-lista li.ul-szeroka:nth-child(n) .ul-strzalka{ grid-column:2; grid-row:2; justify-self:end; }
 }
+
+/* szersze logo: menu na komputerze minimalnie ciaśniej */
+@media (min-width:1281px){ .main-nav{ gap:16px; } .main-nav a{ font-size:.91rem; } }
